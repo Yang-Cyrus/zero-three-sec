@@ -1,0 +1,107 @@
+{
+  "project": "零点三秒",
+  "subtitle": "0.30 Seconds — 短篇动画视觉关键帧资产清单",
+  "art_style": "新海诚 × 精致2D动画电影剧照质感（16:9 满画幅宽屏，无文字、无水印、无UI边框）",
+  "resolution": {
+    "width": 1344,
+    "height": 756,
+    "aspect_ratio": "16:9",
+    "format": "PNG"
+  },
+  "character_consistency": {
+    "yang_changhao": "25岁瘦高中国青年，微湿短黑发，黑色长风衣大衣配深色长裤与皮鞋",
+    "song_xin": "24岁清秀中国女生，高马尾，米白色短羽绒服、浅色牛仔裤与洗得发白的旧白帆布鞋"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "filename": "scene_01_rain.png",
+      "relative_path": "assets/scene_01_rain.png",
+      "absolute_path": "C:\\Users\\greece\\.gemini\\antigravity\\scratch\\zero-three-sec-anime\\assets\\scene_01_rain.png",
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": "16:9",
+      "size_bytes": 1643788,
+      "act": "第1幕",
+      "title": "暴雨屋檐与死劫逼近",
+      "story_timestamp": "20:13",
+      "mood_palette": "深蓝暴雨冷光 × 便利店屋檐暖黄溢光",
+      "composition": "前景左侧便利店暖光玻璃屋檐下，25岁瘦高黑发青年杨昌昊身着黑色长风衣，左手提着冒热气的两杯热豆浆、右手低头凝视微亮手机屏幕；右侧纵深为江城过江天桥与被暴雨冲刷的积水斑马线，右前灯微损的白色冷链厢货正携刺眼白灯破雨逼近，冷暖光影形成强烈宿命张力。"
+    },
+    {
+      "id": 2,
+      "filename": "scene_02_umbrella.png",
+      "relative_path": "assets/scene_02_umbrella.png",
+      "absolute_path": "C:\\Users\\greece\\.gemini\\antigravity\\scratch\\zero-three-sec-anime\\assets\\scene_02_umbrella.png",
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": "16:9",
+      "size_bytes": 1621416,
+      "act": "第2幕",
+      "title": "斜伞与糖炒栗子",
+      "story_timestamp": "20:15",
+      "mood_palette": "雨夜深蓝 × 城市红绿灯与霓虹暖光散景",
+      "composition": "中景双人同框立于暴雨反光的斑马线前。杨昌昊（黑长风衣外侧肩头微湿）一手拎着两杯热豆浆、一手将黑伞大幅倾往宋昕一侧；身旁高马尾、米白色短羽绒服配浅色牛仔裤与旧白帆布鞋的宋昕收起格子折伞，笑着微微踮脚将刚剥好的金黄糖炒栗子递向他，背后城市车灯与霓虹融作梦幻温暖雨夜光斑。"
+    },
+    {
+      "id": 3,
+      "filename": "scene_03_noodle_shop.png",
+      "relative_path": "assets/scene_03_noodle_shop.png",
+      "absolute_path": "C:\\Users\\greece\\.gemini\\antigravity\\scratch\\zero-three-sec-anime\\assets\\scene_03_noodle_shop.png",
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": "16:9",
+      "size_bytes": 1368826,
+      "act": "第2幕",
+      "title": "老面馆热敏纸对峙",
+      "story_timestamp": "20:17",
+      "mood_palette": "老面馆暖黄复古钨丝光 × 窗外冷蓝暴雨与微弱车灯",
+      "composition": "跨木桌过肩双人构图。暖黄灯光的老面馆旧木桌上摆着两碗热气袅袅的葱油拌面与玻璃醋瓶，桌面中心摊着一张皱巴巴的便利店热敏纸小票与一本复古绿色格纹小本子；宋昕将木筷整齐平架在碗沿，脊背挺直、眼眶微红直视对面的杨昌昊，蒸腾热气里空气骤然凝固紧绷。"
+    },
+    {
+      "id": 4,
+      "filename": "scene_04_shield.png",
+      "relative_path": "assets/scene_04_shield.png",
+      "absolute_path": "C:\\Users\\greece\\.gemini\\antigravity\\scratch\\zero-three-sec-anime\\assets\\scene_04_shield.png",
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": "16:9",
+      "size_bytes": 1703822,
+      "act": "第3幕",
+      "title": "吊扇崩坠与飞身相护",
+      "story_timestamp": "20:18",
+      "mood_palette": "暗红警报光晕 × 明灭闪烁白炽灯与电弧金星",
+      "composition": "低角度广角动势构图。面馆天花板老旧三叶铁吊扇崩裂螺栓、迸溅电弧高速砸落；杨昌昊掀翻矮木凳、黑风衣猎猎飞扬地凌空扑越木桌，双臂死死将怀里惊慌的宋昕护在身下，以己之背直面利刃并昂头嘶喊，翻飞的面碗、汤汁与木屑定格出极强电影作画张力。"
+    },
+    {
+      "id": 5,
+      "filename": "scene_05_frozen_time.png",
+      "relative_path": "assets/scene_05_frozen_time.png",
+      "absolute_path": "C:\\Users\\greece\\.gemini\\antigravity\\scratch\\zero-three-sec-anime\\assets\\scene_05_frozen_time.png",
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": "16:9",
+      "size_bytes": 1679365,
+      "act": "第3幕高潮",
+      "title": "零点三秒静止世界与补天",
+      "story_timestamp": "0.30s",
+      "mood_palette": "深蓝宇宙星尘 × 温暖神圣金色光砖与晶莹水珠折光",
+      "composition": "超现实全景史诗构图。前景面馆内万千窗外暴雨与悬浮雾滴凝固如水晶珠，翻倒玻璃醋瓶与瓶口一滴琥珀褐色醋珠定格半空，断裂三叶铁吊扇悬停于紧抱护住宋昕的杨昌昊头顶半尺之外；上方天花板裂开深邃星尘银河，苍老白发的未来背影踏光而立，正将块块暖金色记忆光砖砌入天际裂缝替她补天。"
+    },
+    {
+      "id": 6,
+      "filename": "scene_06_after_rain.png",
+      "relative_path": "assets/scene_06_after_rain.png",
+      "absolute_path": "C:\\Users\\greece\\.gemini\\antigravity\\scratch\\zero-three-sec-anime\\assets\\scene_06_after_rain.png",
+      "width": 1344,
+      "height": 756,
+      "aspect_ratio": "16:9",
+      "size_bytes": 1605138,
+      "act": "第4幕尾声",
+      "title": "雨过天晴与牵手余生",
+      "story_timestamp": "20:20+",
+      "mood_palette": "琥珀暖黄门灯路灯光晕 × 雨后清澈柔蓝微雨",
+      "composition": "温暖治愈宽屏中景。暴雨化作细密雨丝，老面馆门口暖黄灯笼与路灯洒在湿润石阶与反光街面；杨昌昊（黑长风衣左胸口袋露出一角绿色格纹小本子）与宋昕并肩十指相扣站在光晕中相视而笑，右侧远处雨雾街口拖车正缓缓将白色冷链厢货拖离路口，旧劫落幕、余生启程。"
+    }
+  ]
+}

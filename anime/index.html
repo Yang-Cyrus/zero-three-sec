@@ -1,0 +1,4465 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-mode="cinema" data-reader-theme="dark" data-font-size="md">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#060911" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080e1c'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%23e8b86d' stroke-opacity='0.65' stroke-width='2.5'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='monospace' font-size='23' font-weight='700' fill='%23ffd996'%3E0.3%3C/text%3E%3C/svg%3E" />
+  <title>零点三秒 · 0.30s 互动动画电影与图文绘本</title>
+  <style>
+    :root {
+      --bg-void: #050810;
+      --bg-deep: #090f1d;
+      --bg-elevated: #0e1628;
+      --bg-glass: rgba(10, 16, 30, 0.78);
+      --border-subtle: rgba(232, 184, 109, 0.14);
+      --border-strong: rgba(232, 184, 109, 0.34);
+      --text-primary: #f2ece1;
+      --text-secondary: #a8b4c8;
+      --text-muted: #6f7c93;
+      --amber: #e8b86d;
+      --amber-bright: #ffd996;
+      --amber-glow: rgba(232, 184, 109, 0.28);
+      --astra-cyan: #a8dcff;
+      --astra-red: #ff4757;
+      --astra-red-glow: rgba(255, 71, 87, 0.32);
+
+      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+      --reader-bg: #070b14;
+      --reader-surface: rgba(15, 23, 40, 0.72);
+      --reader-text: #e6dfd3;
+      --reader-subtext: #96a2b6;
+      --reader-accent: #e8b86d;
+      --reader-border: rgba(232, 184, 109, 0.16);
+      --reader-receipt-bg: rgba(242, 233, 214, 0.06);
+      --reader-receipt-border: rgba(232, 184, 109, 0.28);
+      --reader-sys-bg: rgba(168, 220, 255, 0.07);
+      --reader-sys-border: rgba(168, 220, 255, 0.28);
+      --reader-sys-text: #bce4ff;
+      --reader-font-size: 17.5px;
+      --nav-height: 60px;
+    }
+
+    html[data-reader-theme="paper"] {
+      --reader-bg: #f4ede0;
+      --reader-surface: rgba(255, 251, 244, 0.85);
+      --reader-text: #27211b;
+      --reader-subtext: #736556;
+      --reader-accent: #9c6420;
+      --reader-border: rgba(132, 95, 50, 0.2);
+      --reader-receipt-bg: rgba(168, 130, 74, 0.08);
+      --reader-receipt-border: rgba(148, 104, 46, 0.34);
+      --reader-sys-bg: rgba(26, 48, 74, 0.06);
+      --reader-sys-border: rgba(45, 92, 138, 0.28);
+      --reader-sys-text: #1c4c78;
+    }
+
+    html[data-font-size="sm"] { --reader-font-size: 15.5px; }
+    html[data-font-size="md"] { --reader-font-size: 17.5px; }
+    html[data-font-size="lg"] { --reader-font-size: 20px; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
+
+    /* 背景深海微光纹理 */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 55% at 18% 12%, rgba(28, 56, 102, 0.26), transparent 65%),
+        radial-gradient(ellipse 70% 50% at 84% 85%, rgba(196, 136, 58, 0.12), transparent 65%),
+        linear-gradient(180deg, #050811 0%, #070c18 50%, #050810 100%);
+      transition: opacity 0.6s ease;
+    }
+
+    html[data-mode="reader"][data-reader-theme="paper"] .ambient-backdrop {
+      opacity: 0;
+    }
+
+    /* 顶部阅读进度条 */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, #8ab7db, var(--amber), var(--amber-bright));
+      z-index: 120;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    html[data-mode="reader"] .scroll-progress-bar {
+      opacity: 1;
+    }
+
+    /* 顶部极简导航 */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(6, 10, 20, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      z-index: 100;
+      transition: background 0.4s ease, border-color 0.4s ease, transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    html[data-mode="reader"][data-reader-theme="paper"] .top-nav {
+      background: rgba(244, 237, 224, 0.88);
+      border-bottom-color: rgba(132, 95, 50, 0.16);
+      color: #27211b;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--amber-bright);
+      background: rgba(232, 184, 109, 0.12);
+      border: 1px solid rgba(232, 184, 109, 0.32);
+      flex-shrink: 0;
+    }
+
+    html[data-mode="reader"][data-reader-theme="paper"] .brand-badge {
+      color: #8c5416;
+      background: rgba(156, 100, 32, 0.12);
+      border-color: rgba(156, 100, 32, 0.32);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-left: 2px;
+    }
+
+    /* 模式切换胶囊 */
+    .mode-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    html[data-mode="reader"][data-reader-theme="paper"] .mode-switcher {
+      background: rgba(132, 95, 50, 0.09);
+      border-color: rgba(132, 95, 50, 0.18);
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      transition: color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    html[data-mode="reader"][data-reader-theme="paper"] .mode-btn {
+      color: #6b5c4d;
+    }
+
+    .mode-btn.active {
+      color: #120e08;
+      font-weight: 600;
+      background: linear-gradient(135deg, #f3cd88 0%, #dda452 100%);
+      box-shadow: 0 2px 14px rgba(232, 184, 109, 0.34);
+    }
+
+    .mode-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .icon-pill:hover {
+      color: var(--amber-bright);
+      border-color: var(--border-strong);
+      background: rgba(232, 184, 109, 0.1);
+    }
+
+    .icon-pill.active-glow {
+      color: var(--amber-bright);
+      border-color: rgba(232, 184, 109, 0.45);
+      background: rgba(232, 184, 109, 0.14);
+    }
+
+    html[data-mode="reader"][data-reader-theme="paper"] .icon-pill {
+      color: #5b4d3f;
+      background: rgba(132, 95, 50, 0.08);
+      border-color: rgba(132, 95, 50, 0.16);
+    }
+
+    html[data-mode="reader"][data-reader-theme="paper"] .icon-pill:hover {
+      color: #8c5416;
+      background: rgba(156, 100, 32, 0.14);
+    }
+
+    .icon-pill svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    /* 主容器模式切换 */
+    .view-section {
+      position: relative;
+      z-index: 1;
+      padding-top: var(--nav-height);
+      min-height: 100vh;
+    }
+
+    html[data-mode="cinema"] #readerView { display: none; }
+    html[data-mode="reader"] #cinemaView { display: none; }
+
+    /* ============================================================
+       一、动画电影模式（CINEMA STAGE）
+    ============================================================ */
+    .cinema-wrapper {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      min-height: calc(100vh - var(--nav-height));
+      justify-content: center;
+    }
+
+    .cinema-shell {
+      width: 100%;
+      max-width: min(1160px, calc((100vh - 224px) * 16 / 9));
+      min-width: min(100%, 640px);
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #03050a;
+      border: 1px solid rgba(232, 184, 109, 0.18);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.78),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+        0 0 60px rgba(24, 52, 98, 0.22);
+      transition: border-color 0.45s ease, box-shadow 0.45s ease;
+    }
+
+    .cinema-shell.crisis-mode {
+      border-color: rgba(255, 71, 87, 0.55);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.85),
+        0 0 55px rgba(255, 59, 78, 0.28);
+    }
+
+    .cinema-shell.frozen-mode {
+      border-color: rgba(168, 220, 255, 0.55);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.85),
+        0 0 70px rgba(232, 184, 109, 0.24),
+        0 0 38px rgba(130, 198, 255, 0.22);
+    }
+
+    .cinema-wrapper:fullscreen,
+    .cinema-wrapper:-webkit-full-screen {
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      padding: 14px 24px 18px;
+      background: #020307;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .cinema-wrapper:fullscreen .cinema-shell,
+    .cinema-wrapper:-webkit-full-screen .cinema-shell {
+      max-width: min(96vw, calc((100vh - 122px) * 16 / 9));
+      border-radius: 10px;
+    }
+
+    .cinema-wrapper:fullscreen .shot-rail,
+    .cinema-wrapper:-webkit-full-screen .shot-rail {
+      display: none;
+    }
+
+    .cinema-wrapper:fullscreen .cinema-controls,
+    .cinema-wrapper:-webkit-full-screen .cinema-controls {
+      max-width: min(96vw, 1120px);
+      background: rgba(8, 12, 22, 0.72);
+    }
+
+    body.cinema-immersive .top-nav {
+      opacity: 0.46;
+    }
+
+    body.cinema-immersive .top-nav:hover,
+    body.cinema-immersive .top-nav:focus-within {
+      opacity: 1;
+    }
+
+    .cinema-shell:fullscreen,
+    .cinema-shell:-webkit-full-screen {
+      max-width: none;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #000;
+    }
+
+    .stage-16x9 {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #04070e;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .cinema-shell:fullscreen .stage-16x9 {
+      max-height: 100vh;
+      max-width: calc(100vh * 16 / 9);
+      margin: auto;
+    }
+
+    /* 双缓冲平滑过渡场景图层 */
+    .scene-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.15s cubic-bezier(0.32, 0.08, 0.24, 1);
+      overflow: hidden;
+      will-change: opacity;
+    }
+
+    .scene-layer.visible {
+      opacity: 1;
+    }
+
+    .scene-camera {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      transform-origin: center center;
+      will-change: transform, filter;
+    }
+
+    .scene-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.65s ease;
+      display: block;
+    }
+
+    .scene-img.loaded {
+      opacity: 1;
+    }
+
+    /* 6 种场景专属高级氛围渐变兜底画布（加载前与防裂图） */
+    .scene-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .scene-fallback[data-scene="1"] {
+      background:
+        radial-gradient(circle at 74% 56%, rgba(210, 232, 255, 0.32) 0%, transparent 32%),
+        radial-gradient(circle at 26% 62%, rgba(232, 184, 109, 0.22) 0%, transparent 40%),
+        linear-gradient(155deg, #070d1c 0%, #0f1c34 48%, #070b14 100%);
+    }
+    .scene-fallback[data-scene="2"] {
+      background:
+        radial-gradient(circle at 52% 46%, rgba(242, 194, 118, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 82% 30%, rgba(234, 118, 128, 0.22) 0%, transparent 36%),
+        linear-gradient(150deg, #0b1426 0%, #1c243a 52%, #0d121f 100%);
+    }
+    .scene-fallback[data-scene="3"] {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(236, 173, 86, 0.32) 0%, transparent 50%),
+        radial-gradient(circle at 22% 76%, rgba(168, 92, 46, 0.22) 0%, transparent 45%),
+        linear-gradient(160deg, #16110d 0%, #241a12 52%, #0c0a09 100%);
+    }
+    .scene-fallback[data-scene="4"] {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 62, 78, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 50% 72%, rgba(232, 160, 86, 0.22) 0%, transparent 42%),
+        linear-gradient(170deg, #1b090f 0%, #260d14 48%, #09060b 100%);
+    }
+    .scene-fallback[data-scene="5"] {
+      background:
+        radial-gradient(circle at 50% 48%, rgba(255, 214, 128, 0.36) 0%, transparent 42%),
+        radial-gradient(circle at 28% 32%, rgba(132, 206, 255, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 75% 68%, rgba(114, 152, 240, 0.24) 0%, transparent 44%),
+        linear-gradient(150deg, #050a18 0%, #0d1a38 50%, #070d1c 100%);
+    }
+    .scene-fallback[data-scene="6"] {
+      background:
+        radial-gradient(circle at 52% 45%, rgba(255, 212, 138, 0.38) 0%, transparent 50%),
+        radial-gradient(circle at 18% 72%, rgba(122, 166, 214, 0.22) 0%, transparent 45%),
+        linear-gradient(160deg, #0d1626 0%, #222635 46%, #181411 100%);
+    }
+
+    .fallback-emblem {
+      text-align: center;
+      opacity: 0.72;
+      padding: 16px 24px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(6, 10, 20, 0.35);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.4s ease;
+    }
+
+    .scene-img.loaded ~ .scene-fallback .fallback-emblem,
+    .scene-layer.img-ready .fallback-emblem,
+    .figure-media.img-ready .fallback-emblem,
+    .lightbox-stage.img-ready .fallback-emblem {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fallback-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--amber);
+      text-transform: uppercase;
+    }
+
+    .fallback-label {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      color: var(--text-primary);
+      margin-top: 6px;
+    }
+
+    /* 电影暗角与色调渐变 */
+    .cinema-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background:
+        radial-gradient(ellipse 88% 80% at 50% 48%, transparent 54%, rgba(3, 6, 14, 0.68) 100%),
+        linear-gradient(180deg, rgba(3, 5, 11, 0.48) 0%, transparent 20%, transparent 68%, rgba(3, 5, 11, 0.88) 100%);
+    }
+
+    /* 危机红闪与胶片微粒 */
+    .crisis-flash-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      background: radial-gradient(ellipse at center, transparent 42%, rgba(255, 42, 66, 0.45) 100%);
+      transition: opacity 0.35s ease;
+    }
+
+    .cinema-shell.crisis-mode .crisis-flash-layer {
+      opacity: 1;
+      animation: crisisPulse 0.85s ease-in-out infinite;
+    }
+
+    @keyframes crisisPulse {
+      0%, 100% { opacity: 0.42; }
+      50% { opacity: 0.96; }
+    }
+
+    /* 子弹时间冰晶微芒边 */
+    .frozen-rim-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      background:
+        radial-gradient(ellipse 85% 75% at 50% 50%, transparent 52%, rgba(140, 208, 255, 0.22) 86%, rgba(232, 184, 109, 0.26) 100%);
+      transition: opacity 0.8s ease;
+    }
+
+    .cinema-shell.frozen-mode .frozen-rim-layer {
+      opacity: 1;
+    }
+
+    /* Canvas 实时氛围特效层 */
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* 电影上下黑边 Letterbox */
+    .letterbox-top, .letterbox-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 6.8%;
+      background: #020307;
+      z-index: 6;
+      pointer-events: none;
+      transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .letterbox-top { top: 0; }
+    .letterbox-bottom { bottom: 0; }
+
+    .cinema-shell.playing .letterbox-top,
+    .cinema-shell.playing .letterbox-bottom {
+      height: 8.2%;
+    }
+
+    .cinema-shell.frozen-mode .letterbox-top,
+    .cinema-shell.frozen-mode .letterbox-bottom {
+      height: 9.8%;
+    }
+
+    /* 镜头 HUD 信息与 Astra 视网膜系统覆层 */
+    .stage-hud {
+      position: absolute;
+      top: 10.5%;
+      left: 4%;
+      right: 4%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .hud-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(5, 9, 18, 0.6);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(242, 236, 225, 0.86);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .hud-tag.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hud-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 8px var(--amber);
+    }
+
+    .hud-tag.alert .hud-dot {
+      background: var(--astra-red);
+      box-shadow: 0 0 10px var(--astra-red);
+      animation: dotBlink 0.5s infinite;
+    }
+
+    .hud-tag.frozen .hud-dot {
+      background: var(--astra-cyan);
+      box-shadow: 0 0 12px var(--astra-cyan);
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .hud-clock {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      padding: 5px 12px;
+      border-radius: 6px;
+      background: rgba(5, 9, 18, 0.62);
+      border: 1px solid rgba(168, 220, 255, 0.2);
+      color: var(--astra-cyan);
+      opacity: 0;
+      transition: opacity 0.45s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .hud-clock.show { opacity: 1; }
+    .hud-clock.alert {
+      color: #ff6b7a;
+      border-color: rgba(255, 71, 87, 0.52);
+      background: rgba(45, 7, 13, 0.72);
+    }
+    .hud-clock.gold {
+      color: var(--amber-bright);
+      border-color: rgba(232, 184, 109, 0.45);
+      background: rgba(24, 18, 9, 0.68);
+    }
+
+    /* 视网膜悬浮 Astra 系统提示条 */
+    .astra-banner {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translate(-50%, -8px);
+      max-width: 82%;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 1.35vw, 13.5px);
+      line-height: 1.6;
+      letter-spacing: 0.04em;
+      text-align: center;
+      z-index: 8;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.55s ease, transform 0.55s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .astra-banner.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .astra-banner.cold {
+      color: #ccebff;
+      background: rgba(8, 18, 34, 0.74);
+      border: 1px solid rgba(168, 220, 255, 0.32);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), 0 0 24px rgba(132, 206, 255, 0.14);
+    }
+
+    .astra-banner.danger {
+      color: #ffccd2;
+      background: rgba(44, 6, 13, 0.82);
+      border: 1px solid rgba(255, 71, 87, 0.65);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 32px rgba(255, 59, 78, 0.35);
+      animation: glitchText 2.2s infinite;
+    }
+
+    .astra-banner.warm {
+      font-family: var(--font-serif);
+      color: #ffebc2;
+      background: rgba(20, 16, 10, 0.72);
+      border: 1px solid rgba(232, 184, 109, 0.45);
+      box-shadow: 0 8px 36px rgba(0, 0, 0, 0.55), 0 0 34px rgba(232, 184, 109, 0.22);
+      letter-spacing: 0.08em;
+    }
+
+    @keyframes glitchText {
+      0%, 92%, 100% { transform: translate(-50%, 0); }
+      94% { transform: translate(calc(-50% + 2px), -1px); }
+      96% { transform: translate(calc(-50% - 2px), 1px); }
+      98% { transform: translate(-50%, 0); }
+    }
+
+    /* 电影底部精致字幕（桌面叠于画面下沿，窄屏自动微调防遮挡） */
+    .subtitle-stage {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      bottom: 10.5%;
+      z-index: 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .subtitle-box {
+      max-width: 860px;
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, rgba(4, 7, 15, 0.56), rgba(4, 7, 15, 0.78));
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .subtitle-box.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .subtitle-text {
+      font-family: var(--font-serif);
+      font-size: clamp(14px, 1.85vw, 22px);
+      line-height: 1.62;
+      letter-spacing: 0.06em;
+      color: #f8f3ea;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.92), 0 1px 2px rgba(0, 0, 0, 0.95);
+      margin: 0;
+    }
+
+    .subtitle-text .hl-gold {
+      color: #ffd98a;
+      font-weight: 600;
+      text-shadow: 0 0 18px rgba(255, 212, 128, 0.58), 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .subtitle-text .hl-red {
+      color: #ff6e7c;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-shadow: 0 0 22px rgba(255, 71, 87, 0.72), 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    .subtitle-text .hl-cyan {
+      color: #b4e4ff;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-shadow: 0 0 18px rgba(132, 206, 255, 0.65), 0 2px 10px rgba(0, 0, 0, 0.95);
+    }
+
+    /* 开场电影海报序幕遮罩 */
+    .intro-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 75% 65% at 50% 48%, rgba(8, 14, 28, 0.42), rgba(4, 7, 14, 0.84) 80%);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.75s ease;
+    }
+
+    .intro-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.34em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      opacity: 0.92;
+    }
+
+    .intro-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5.4vw, 64px);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      margin: 0 0 12px 0.22em;
+      color: #fbf6ec;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.85), 0 0 40px rgba(232, 184, 109, 0.2);
+    }
+
+    .intro-tagline {
+      font-family: var(--font-serif);
+      font-size: clamp(13px, 1.45vw, 17px);
+      color: rgba(234, 226, 212, 0.86);
+      letter-spacing: 0.14em;
+      max-width: 560px;
+      line-height: 1.7;
+      margin: 0 0 26px;
+    }
+
+    .intro-cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-premiere {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 30px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #140e06;
+      background: linear-gradient(135deg, #f8d896 0%, #e4ac58 55%, #cf8f3c 100%);
+      box-shadow:
+        0 10px 30px rgba(232, 184, 109, 0.38),
+        0 0 0 1px rgba(255, 240, 200, 0.5) inset;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-premiere:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 14px 38px rgba(232, 184, 109, 0.5),
+        0 0 0 1px rgba(255, 245, 215, 0.7) inset;
+    }
+
+    .btn-premiere svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    .btn-ghost-intro {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      letter-spacing: 0.08em;
+      color: rgba(242, 236, 225, 0.9);
+      background: rgba(12, 19, 34, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      transition: all 0.22s ease;
+    }
+
+    .btn-ghost-intro:hover {
+      border-color: var(--amber);
+      color: var(--amber-bright);
+      background: rgba(232, 184, 109, 0.14);
+    }
+
+    .intro-meta {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11.5px;
+      color: rgba(196, 207, 224, 0.72);
+      letter-spacing: 0.08em;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* 片尾致谢遮罩 */
+    .outro-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      background: radial-gradient(ellipse at center, rgba(12, 16, 28, 0.72), rgba(4, 6, 12, 0.93));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    .outro-overlay.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .outro-quote {
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2.8vw, 32px);
+      letter-spacing: 0.16em;
+      color: #fdf5e6;
+      margin: 0 0 12px;
+      text-shadow: 0 0 28px rgba(232, 184, 109, 0.32);
+    }
+
+    .outro-sub {
+      font-size: 13px;
+      letter-spacing: 0.2em;
+      color: var(--amber);
+      margin-bottom: 26px;
+    }
+
+    /* 电影下方极简控制台 */
+    .cinema-controls {
+      width: 100%;
+      max-width: 1180px;
+      background: rgba(11, 17, 31, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-readout {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-width: 44px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .scrubber-wrap {
+      position: relative;
+      flex: 1;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .scrubber-track {
+      position: relative;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: visible;
+    }
+
+    .scrubber-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #88c2ed 0%, var(--amber) 65%, var(--amber-bright) 100%);
+      pointer-events: none;
+    }
+
+    .scrubber-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff8ea;
+      border: 2px solid var(--amber);
+      box-shadow: 0 0 12px rgba(232, 184, 109, 0.72);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: transform 0.15s ease;
+    }
+
+    .scrubber-wrap:hover .scrubber-thumb {
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+
+    .scrubber-markers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .scrubber-marker {
+      position: absolute;
+      top: -1px;
+      width: 2px;
+      height: 7px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateX(-50%);
+    }
+
+    .scrubber-marker.special-freeze {
+      background: var(--astra-cyan);
+      box-shadow: 0 0 6px var(--astra-cyan);
+      height: 9px;
+      top: -2px;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      min-width: 36px;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(232, 184, 109, 0.14);
+      border-color: rgba(232, 184, 109, 0.4);
+      color: var(--amber-bright);
+    }
+
+    .ctrl-btn.primary-play {
+      background: linear-gradient(135deg, #f1ca82 0%, #d99d4a 100%);
+      color: #140e06;
+      font-weight: 600;
+      border-color: transparent;
+      padding: 0 16px;
+    }
+
+    .ctrl-btn.primary-play:hover {
+      filter: brightness(1.06);
+      color: #140e06;
+    }
+
+    .ctrl-btn.freeze-btn.active {
+      color: #dff4ff;
+      background: rgba(108, 188, 255, 0.22);
+      border-color: rgba(154, 218, 255, 0.65);
+      box-shadow: 0 0 16px rgba(132, 206, 255, 0.3);
+    }
+
+    .ctrl-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .shot-indicator {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      padding: 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shot-indicator strong {
+      font-family: var(--font-mono);
+      color: var(--amber-bright);
+      font-weight: 600;
+    }
+
+    .shot-title-pill {
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      letter-spacing: 0.05em;
+    }
+
+    .volume-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px 0 4px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .volume-slider {
+      width: 68px;
+      accent-color: var(--amber);
+      cursor: pointer;
+    }
+
+    /* 分镜章节快捷条 */
+    .shot-rail {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(232, 184, 109, 0.3) transparent;
+    }
+
+    .shot-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: all 0.2s ease;
+    }
+
+    .shot-chip:hover {
+      color: var(--text-primary);
+      border-color: rgba(232, 184, 109, 0.35);
+    }
+
+    .shot-chip.active {
+      color: var(--amber-bright);
+      background: rgba(232, 184, 109, 0.14);
+      border-color: rgba(232, 184, 109, 0.48);
+    }
+
+    .shot-chip.freeze-chip.active {
+      color: #d6f1ff;
+      background: rgba(114, 194, 255, 0.18);
+      border-color: rgba(168, 220, 255, 0.58);
+    }
+
+    .shot-chip .chip-num {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.72;
+    }
+
+    /* ============================================================
+       二、图文绘本精读模式（READER VIEW）
+    ============================================================ */
+    #readerView {
+      background: var(--reader-bg);
+      color: var(--reader-text);
+      transition: background 0.4s ease, color 0.4s ease;
+      padding-bottom: 90px;
+    }
+
+    .reader-toolbar-wrap {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 40;
+      background: rgba(7, 11, 20, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--reader-border);
+      transition: background 0.4s ease;
+    }
+
+    html[data-reader-theme="paper"] .reader-toolbar-wrap {
+      background: rgba(244, 237, 224, 0.9);
+    }
+
+    .reader-toolbar {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-link {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--reader-subtext);
+      text-decoration: none;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .chapter-link:hover {
+      color: var(--reader-accent);
+      border-color: var(--reader-border);
+      background: rgba(232, 184, 109, 0.08);
+    }
+
+    .reader-prefs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pref-group {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1px solid var(--reader-border);
+      background: var(--reader-surface);
+    }
+
+    .pref-btn {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--reader-subtext);
+      transition: all 0.2s ease;
+    }
+
+    .pref-btn.active {
+      background: var(--reader-accent);
+      color: #fff9ef;
+      font-weight: 600;
+    }
+
+    html[data-reader-theme="dark"] .pref-btn.active {
+      color: #181108;
+    }
+
+    /* 绘本正文排版 */
+    .story-article {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 24px 36px;
+    }
+
+    .story-hero {
+      text-align: center;
+      padding-bottom: 38px;
+      margin-bottom: 42px;
+      border-bottom: 1px solid var(--reader-border);
+    }
+
+    .story-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      color: var(--reader-accent);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .story-main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 5vw, 48px);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      margin: 0 0 14px 0.22em;
+      color: var(--reader-text);
+    }
+
+    .story-subtitle {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--reader-subtext);
+      letter-spacing: 0.12em;
+    }
+
+    .story-chapter {
+      margin-bottom: 52px;
+      scroll-margin-top: 128px;
+    }
+
+    .chapter-heading {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--reader-accent);
+      letter-spacing: 0.2em;
+      text-align: center;
+      margin: 44px 0 30px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    .chapter-heading::before,
+    .chapter-heading::after {
+      content: "";
+      height: 1px;
+      width: 56px;
+      background: linear-gradient(90deg, transparent, var(--reader-border), var(--reader-accent));
+      opacity: 0.7;
+    }
+
+    .chapter-heading::after {
+      background: linear-gradient(270deg, transparent, var(--reader-border), var(--reader-accent));
+    }
+
+    .story-body p {
+      font-family: var(--font-serif);
+      font-size: var(--reader-font-size);
+      line-height: 1.98;
+      letter-spacing: 0.03em;
+      margin: 0 0 1.28em;
+      text-align: justify;
+      color: var(--reader-text);
+    }
+
+    .story-body strong {
+      font-weight: 700;
+      color: var(--reader-text);
+    }
+
+    html[data-reader-theme="dark"] .story-body strong {
+      color: #fff6e6;
+    }
+
+    .story-body code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--reader-sys-bg);
+      color: var(--reader-sys-text);
+      border: 1px solid var(--reader-sys-border);
+    }
+
+    /* Astra 系统提示块 */
+    .story-body p.sys-line {
+      font-family: var(--font-mono);
+      font-size: calc(var(--reader-font-size) * 0.85);
+      line-height: 1.72;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--reader-sys-bg);
+      border-left: 3px solid var(--reader-sys-border);
+      color: var(--reader-sys-text);
+      text-align: left;
+      margin: 1.35em 0;
+    }
+
+    .story-body p.sys-line code {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .story-body p.sys-line.sys-danger {
+      background: rgba(255, 71, 87, 0.09);
+      border-left-color: #ff4757;
+      color: #ff8c97;
+    }
+
+    html[data-reader-theme="paper"] .story-body p.sys-line.sys-danger {
+      background: rgba(196, 38, 56, 0.07);
+      border-left-color: #c42638;
+      color: #9e1b2a;
+    }
+
+    .story-body p.sys-line.sys-warm {
+      background: rgba(232, 184, 109, 0.1);
+      border-left-color: var(--reader-accent);
+      color: var(--reader-accent);
+    }
+
+    /* 热敏纸小票摘录块 */
+    .story-body .receipt-block {
+      margin: 1.5em 0;
+      padding: 16px 20px;
+      border-radius: 10px;
+      background: var(--reader-receipt-bg);
+      border: 1px dashed var(--reader-receipt-border);
+    }
+
+    .story-body .receipt-block p {
+      font-style: italic;
+      margin-bottom: 0.65em;
+      font-size: calc(var(--reader-font-size) * 0.94);
+    }
+
+    .story-body .receipt-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .story-body p.elder-voice {
+      padding-left: 16px;
+      border-left: 2px solid var(--reader-accent);
+    }
+
+    .story-divider {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--reader-border), transparent);
+      margin: 44px 0;
+    }
+
+    /* 绘本插图卡片（点击进灯箱） */
+    .story-figure {
+      margin: 34px -10px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #080d18;
+      border: 1px solid var(--reader-border);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.28);
+      cursor: zoom-in;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .story-figure:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.38);
+    }
+
+    .figure-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #070b15;
+    }
+
+    .figure-media img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.55s ease, transform 0.6s ease;
+    }
+
+    .figure-media img.loaded {
+      opacity: 1;
+    }
+
+    .story-figure:hover .figure-media img.loaded {
+      transform: scale(1.025);
+    }
+
+    .figure-zoom-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 3;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: #f7efe2;
+      background: rgba(6, 10, 20, 0.68);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      opacity: 0.85;
+    }
+
+    .story-figure figcaption {
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+      color: var(--reader-subtext);
+      background: var(--reader-surface);
+      border-top: 1px solid var(--reader-border);
+    }
+
+    .figcaption-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--reader-accent);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .story-end-mark {
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      letter-spacing: 0.25em;
+      color: var(--reader-subtext);
+      margin: 42px 0 36px;
+    }
+
+    .reader-footer-cta {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 22px;
+      border-top: 1px solid var(--reader-border);
+    }
+
+    /* ============================================================
+       三、大图灯箱（LIGHTBOX）与快捷键弹窗
+    ============================================================ */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 5, 11, 0.94);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      width: min(92vw, 1160px);
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(232, 184, 109, 0.28);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+      background: #060a14;
+    }
+
+    .lightbox-stage img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .lightbox-stage img.loaded {
+      opacity: 1;
+    }
+
+    .lightbox-bar {
+      width: min(92vw, 1160px);
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: #e6dfd3;
+    }
+
+    .lightbox-caption {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      letter-spacing: 0.06em;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-close:hover {
+      background: rgba(232, 184, 109, 0.25);
+      border-color: var(--amber);
+    }
+
+    /* 快捷键浮窗 */
+    .shortcuts-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 210;
+      background: rgba(3, 5, 11, 0.72);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .shortcuts-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .shortcuts-card {
+      width: min(92vw, 430px);
+      background: #0d1424;
+      border: 1px solid rgba(232, 184, 109, 0.28);
+      border-radius: 16px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+      color: var(--text-primary);
+    }
+
+    .shortcuts-card h3 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      letter-spacing: 0.1em;
+      color: var(--amber-bright);
+    }
+
+    .shortcut-list {
+      display: grid;
+      gap: 9px;
+      font-size: 13px;
+    }
+
+    .shortcut-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+    }
+
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-primary);
+    }
+
+    /* 移动端专属外部字幕条（在极窄手机竖屏时确保画面清爽不遮挡） */
+    .mobile-subtitle-dock {
+      display: none;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(11, 17, 31, 0.84);
+      border: 1px solid rgba(232, 184, 109, 0.16);
+      text-align: center;
+      min-height: 76px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-subtitle-dock .subtitle-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       四、响应式适配（平板 & 手机竖屏）
+    ============================================================ */
+    @media (max-width: 820px) {
+      :root { --nav-height: 56px; }
+      .top-nav { padding: 0 12px; gap: 8px; }
+      .brand-sub { display: none; }
+      .brand-title { font-size: 15px; letter-spacing: 0.08em; }
+      .mode-btn { padding: 5px 11px; font-size: 12px; }
+      .icon-pill .pill-label { display: none; }
+      .icon-pill { padding: 0 9px; height: 32px; }
+
+      .cinema-wrapper {
+        padding: 12px 10px 24px;
+        gap: 10px;
+        justify-content: flex-start;
+      }
+
+      .cinema-shell {
+        border-radius: 12px;
+        max-width: 100%;
+        min-width: 0;
+      }
+      .subtitle-stage { display: none; }
+      .mobile-subtitle-dock { display: flex; }
+
+      .stage-hud { top: 8.5%; left: 3%; right: 3%; }
+      .hud-tag, .hud-clock { font-size: 9.5px; padding: 3px 8px; }
+      .astra-banner {
+        top: 19%;
+        max-width: 88%;
+        padding: 4px 10px;
+        font-size: 10px;
+        line-height: 1.45;
+      }
+
+      .intro-overlay { padding: 14px 12px; }
+      .intro-kicker { font-size: 9.5px; margin-bottom: 6px; letter-spacing: 0.22em; }
+      .intro-title { font-size: 26px; margin-bottom: 6px; }
+      .intro-tagline { font-size: 12px; margin-bottom: 14px; line-height: 1.5; }
+      .btn-premiere { padding: 9px 20px; font-size: 13px; }
+      .btn-ghost-intro { padding: 8px 14px; font-size: 12px; }
+      .intro-meta { display: none; }
+
+      .cinema-controls { padding: 10px 12px 12px; border-radius: 12px; }
+      .controls-bar { gap: 8px; }
+      .ctrl-group { width: 100%; justify-content: space-between; gap: 6px; }
+      .ctrl-btn { height: 34px; padding: 0 10px; font-size: 12px; }
+      .ctrl-btn.primary-play { flex: 1; padding: 0 12px; }
+      .ctrl-btn .mobile-hide-label { display: none; }
+      .shot-indicator { width: 100%; justify-content: space-between; padding: 0 2px; order: -1; }
+      .volume-control { flex: 1; justify-content: center; }
+      .volume-slider { width: 88px; }
+
+      .story-article { padding: 28px 16px 24px; }
+      .story-figure { margin: 24px -4px; border-radius: 10px; }
+      .story-figure figcaption { flex-direction: column; align-items: flex-start; gap: 4px; }
+      .reader-toolbar { padding: 8px 12px; }
+    }
+
+    @media (max-width: 420px) {
+      .brand-badge { display: none; }
+      .mode-btn svg { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <div class="scroll-progress-bar" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 顶部极简导航 -->
+  <header class="top-nav">
+    <div class="brand">
+      <span class="brand-badge">0.30s</span>
+      <span class="brand-title">零点三秒</span>
+      <span class="brand-sub">Interactive Anime</span>
+    </div>
+
+    <nav class="mode-switcher" role="tablist" aria-label="体验模式切换">
+      <button class="mode-btn active" id="tabCinema" role="tab" aria-selected="true" data-switch="cinema">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <span>动画电影</span>
+      </button>
+      <button class="mode-btn" id="tabReader" role="tab" aria-selected="false" data-switch="reader">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+        <span>绘本精读</span>
+      </button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-pill" id="navAudioBtn" title="开关电影原声 (M)">
+        <svg id="navAudioIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <span class="pill-label" id="navAudioLabel">原声</span>
+      </button>
+      <button class="icon-pill" id="navHelpBtn" title="键盘快捷键 (?)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        <span class="pill-label">快捷键</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       模式一：动画电影放映厅（默认）
+  ============================================================ -->
+  <main id="cinemaView" class="view-section">
+    <div class="cinema-wrapper" id="cinemaWrapper">
+      <section class="cinema-shell" id="cinemaShell" aria-label="零点三秒影院舞台">
+        <div class="stage-16x9" id="stageContainer">
+          <!-- 双缓冲场景图层 A / B -->
+          <div class="scene-layer visible" id="sceneLayerA">
+            <div class="scene-camera" id="cameraA">
+              <div class="scene-fallback" id="fallbackA" data-scene="1">
+                <div class="fallback-emblem">
+                  <div class="fallback-code" id="fallbackCodeA">ACT I · 20:13</div>
+                  <div class="fallback-label" id="fallbackLabelA">暴雨过江天桥</div>
+                </div>
+              </div>
+              <img class="scene-img" id="imgA" alt="零点三秒电影分镜" />
+            </div>
+          </div>
+
+          <div class="scene-layer" id="sceneLayerB">
+            <div class="scene-camera" id="cameraB">
+              <div class="scene-fallback" id="fallbackB" data-scene="2">
+                <div class="fallback-emblem">
+                  <div class="fallback-code" id="fallbackCodeB">ACT II · 20:15</div>
+                  <div class="fallback-label" id="fallbackLabelB">倾斜三分之一的黑伞</div>
+                </div>
+              </div>
+              <img class="scene-img" id="imgB" alt="零点三秒电影分镜" />
+            </div>
+          </div>
+
+          <div class="cinema-vignette"></div>
+          <div class="crisis-flash-layer"></div>
+          <div class="frozen-rim-layer"></div>
+
+          <!-- 实时物理 Canvas 特效层 -->
+          <canvas id="fxCanvas"></canvas>
+
+          <!-- 电影上下宽银幕黑边 -->
+          <div class="letterbox-top"></div>
+          <div class="letterbox-bottom"></div>
+
+          <!-- HUD 章节标签与时间码 -->
+          <div class="stage-hud">
+            <div class="hud-tag" id="hudTag">
+              <span class="hud-dot"></span>
+              <span id="hudTagText">第一幕 · 第十四次循环</span>
+            </div>
+            <div class="hud-clock" id="hudClock">20:13</div>
+          </div>
+
+          <!-- Astra 视网膜提示条 -->
+          <div class="astra-banner cold" id="astraBanner"></div>
+
+          <!-- 桌面端底部电影字幕 -->
+          <div class="subtitle-stage">
+            <div class="subtitle-box" id="subtitleBox">
+              <p class="subtitle-text" id="subtitleText"></p>
+            </div>
+          </div>
+
+          <!-- 开场放映序幕遮罩 -->
+          <div class="intro-overlay" id="introOverlay">
+            <div class="intro-kicker">ORIGINAL INTERACTIVE ANIME FILM · 0.30 SECONDS</div>
+            <h1 class="intro-title">零点三秒</h1>
+            <p class="intro-tagline">十四次暴雨回档、三十五年漫长守望——只为在最后零点三秒里，替她把天补上。</p>
+            <div class="intro-cta-group">
+              <button class="btn-premiere" id="startScreeningBtn">
+                <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span>开始放映</span>
+              </button>
+              <button class="btn-ghost-intro" id="jumpReaderFromIntroBtn">
+                <span>阅读完整绘本原文</span>
+              </button>
+            </div>
+            <div class="intro-meta">
+              <span>15 镜分镜编排</span>
+              <span>·</span>
+              <span>0.30s 子弹时间冻结</span>
+              <span>·</span>
+              <span>Web Audio 电影原声合成</span>
+            </div>
+          </div>
+
+          <!-- 片尾定格遮罩 -->
+          <div class="outro-overlay" id="outroOverlay">
+            <p class="outro-quote">从今往后，每一秒都是属于他们的。</p>
+            <div class="outro-sub">《零点三秒》 · 放映结束</div>
+            <div class="intro-cta-group">
+              <button class="btn-premiere" id="replayFilmBtn">
+                <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <span>重映全片</span>
+              </button>
+              <button class="btn-ghost-intro" id="gotoReaderAfterFilmBtn">
+                <span>进入图文绘本精读</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 手机竖屏专用独立字幕卡（保持画面纯净无遮挡） -->
+      <div class="mobile-subtitle-dock" id="mobileSubtitleDock" aria-live="polite">
+        <p class="subtitle-text" id="mobileSubtitleText">点击上方“开始放映”，开启《零点三秒》暴雨夜沉浸影院</p>
+      </div>
+
+      <!-- 电影播放控制条 -->
+      <section class="cinema-controls" aria-label="放映控制台">
+        <div class="timeline-row">
+          <span class="time-readout" id="currentTimeLabel">00:00</span>
+          <div class="scrubber-wrap" id="scrubberWrap" role="slider" aria-label="影片进度条" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="scrubber-track">
+              <div class="scrubber-fill" id="scrubberFill"></div>
+              <div class="scrubber-markers" id="scrubberMarkers"></div>
+              <div class="scrubber-thumb" id="scrubberThumb"></div>
+            </div>
+          </div>
+          <span class="time-readout" id="totalTimeLabel">02:06</span>
+        </div>
+
+        <div class="controls-bar">
+          <div class="ctrl-group">
+            <button class="ctrl-btn primary-play" id="playPauseBtn" title="播放 / 暂停 (Space)">
+              <svg id="playPauseIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span id="playPauseLabel">放映</span>
+            </button>
+            <button class="ctrl-btn" id="prevShotBtn" title="上一镜 (←)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+              <span class="mobile-hide-label">上一镜</span>
+            </button>
+            <button class="ctrl-btn" id="nextShotBtn" title="下一镜 (→)">
+              <span class="mobile-hide-label">下一镜</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+            </button>
+            <button class="ctrl-btn freeze-btn" id="bulletTimeBtn" title="一键触发 / 直达 0.30 秒全屏子弹时间冻结 (B)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path></svg>
+              <span>0.30s 冻结</span>
+            </button>
+          </div>
+
+          <div class="shot-indicator">
+            <strong id="shotCounter">01 / 15</strong>
+            <span class="shot-title-pill" id="shotTitleText">20:13 · 暴雨天桥</span>
+          </div>
+
+          <div class="ctrl-group">
+            <button class="ctrl-btn" id="speedBtn" title="切换语速倍速 (0.8x / 1x / 1.3x)">1.0x</button>
+            <div class="volume-control">
+              <button class="ctrl-btn" id="muteBtn" style="border:none;background:none;padding:0 6px;min-width:28px;height:28px;" title="静音 / 恢复 (M)">
+                <svg id="muteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+              </button>
+              <input class="volume-slider" id="volumeSlider" type="range" min="0" max="1" step="0.02" value="0.72" aria-label="音量调节" />
+            </div>
+            <button class="ctrl-btn" id="fullscreenBtn" title="全屏影院 (F)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              <span>全屏</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 15 镜分镜快速导览条 -->
+      <div class="shot-rail" id="shotRail" aria-label="分镜镜头列表"></div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       模式二：图文绘本精读模式（全文一字不差）
+  ============================================================ -->
+  <section id="readerView" class="view-section" aria-label="图文绘本精读">
+    <div class="reader-toolbar-wrap">
+      <div class="reader-toolbar">
+        <div class="chapter-nav">
+          <a class="chapter-link" href="#chap-1">一 · 屋檐</a>
+          <a class="chapter-link" href="#chap-2">二 · 面馆</a>
+          <a class="chapter-link" href="#chap-3">三 · 0.30秒</a>
+          <a class="chapter-link" href="#chap-4">四 · 雨后</a>
+        </div>
+        <div class="reader-prefs">
+          <div class="pref-group" role="group" aria-label="阅读主题">
+            <button class="pref-btn active" data-theme-set="dark">暗夜影院</button>
+            <button class="pref-btn" data-theme-set="paper">暖纸阅读</button>
+          </div>
+          <div class="pref-group" role="group" aria-label="字号调节">
+            <button class="pref-btn" data-size-set="sm">小</button>
+            <button class="pref-btn active" data-size-set="md">中</button>
+            <button class="pref-btn" data-size-set="lg">大</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <article class="story-article">
+      <header class="story-hero">
+        <div class="story-eyebrow">ILLUSTRATED EDITION · 0.30 SECONDS</div>
+        <h1 class="story-main-title">零点三秒</h1>
+        <p class="story-subtitle">图文绘本完整精读版 · 点击任意电影插图可全屏灯箱欣赏</p>
+      </header>
+
+      <div class="story-body" id="storyBody">
+        <!-- 第一章 -->
+        <section class="story-chapter" id="chap-1">
+          <h2 class="chapter-heading">一</h2>
+
+          <p>雨是在晚上八点零七分变大的。</p>
+          <p>杨昌昊站在江城过江天桥底下的便利店屋檐下，左手拎着两杯热豆浆——一杯原味不加糖，一杯加了双份冰糖——右手插在外套兜里，指腹抵着手机冰凉的边框。</p>
+          <p>手机屏幕亮着，显示 <code>20:13</code>。</p>
+          <p>再过四分钟，一台右前灯碎了一半的白色冷链厢货会从桥坡上冲下来，刹车片在暴雨里彻底打滑，一头撞进天桥南口的斑马线。</p>
+          <p>而宋昕会在 <code>20:17</code> 整，踩着那双洗得发白的帆布鞋，一边低头看手机，一边小跑着跨上那道白线。</p>
+          <p>这是杨昌昊第十四次站在这片屋檐底下。</p>
+
+          <figure class="story-figure" data-lightbox-idx="0">
+            <div class="figure-media">
+              <div class="scene-fallback" data-scene="1">
+                <div class="fallback-emblem"><div class="fallback-code">SCENE 01 · 20:13</div><div class="fallback-label">江城过江天桥 · 暴雨屋檐</div></div>
+              </div>
+              <img src="assets/scene_01_rain.png" alt="第1幕：暴雨夜江城过江天桥便利店屋檐下的杨昌昊" loading="lazy" />
+              <span class="figure-zoom-badge">点击查看大图</span>
+            </div>
+            <figcaption>
+              <span class="figcaption-tag">SCENE 01 / 20:13</span>
+              <span>暴雨夜的过江天桥便利店屋檐，第十四次等待与逼近的白货车车灯</span>
+            </figcaption>
+          </figure>
+
+          <p>他抬眼看向马路对面。路灯把雨丝切得亮晶晶的，积水漫过了马路牙子，来往车灯把柏油路晃成一片刺眼的白。他其实已经记不清前十三次里，有几次是在这里淋湿的，又有几次是在医院消毒水味道的走廊里醒来的。</p>
+          <p>每次心脏停跳前的最后零点三秒，脑海里那个名叫 <code>Astra</code> 的声音就会把他从死局里拎出来，扔回这个晚上的八点十分。</p>
+          <p>那是十七年前、他大一那年冬天不知怎么寄居进他意识里的东西。没有来历，没有实体，平时像一行悬在视网膜边缘的冷白小字，只立过一条死规矩：</p>
+          <p><strong>绝不能让这个世界上的任何人，察觉到我的存在。</strong></p>
+          <p>一旦外界对他“脑子里藏着不属于这个时代的东西”的怀疑跨过红线，终止协议就会在零点三秒内执行——不是惩罚，更像某种精密到冷酷的熔断保险丝，立刻掐断他的呼吸，把他强行拖回上一个安全节点。</p>
+          <p>前十几年，杨昌昊靠着守死这条规矩，小心翼翼地活成一个普通人。他没去买彩票，没去抢风口当首富，只盼着安安稳稳念完书、挣够买房的钱，牵着宋昕的手把日子过下去。</p>
+          <p>直到今天晚上八点十七分，那辆冷链货车冲了下来。</p>
+          <p>第一次，他看见货车失控，疯了一样扑过去把宋昕推开。货车擦着他衣角冲进了绿化带，两人都没挨着车皮。他以为赢了——结果半小时后，宋昕在小区单元门口踩到一块松动的青苔地砖，后脑重重磕在铁门框上，再没睁眼。</p>
+          <p>第三次，他提前四十分钟找到那辆停在卸货区的白货车，亲手把右前轮的气门芯拧松了。货车当晚根本没开上过江桥。可到了九点十分，宋昕下楼倒垃圾，五楼一块年久失修的铁皮雨棚被狂风掀翻，直直劈了下来。</p>
+          <p>第六次，他撒谎说自己发高烧住院，把她骗去邻市表姐家躲两天。她坐的那趟城际列车在隧道口紧急制动，行李架上一只没锁紧的金属工具箱滑下来，不偏不倚砸向她的座位。</p>
+          <p>第九次，杨昌昊彻底红了眼。他以为是自己把厄运带给了她，于是提前一星期冷着脸提了分手，把能想到的混账话全说了一遍，逼得她当场红着眼圈把钥匙拍在桌上摔门就走。他躲在街角远远看着，心想只要离我够远，账就不会算到你头上。</p>
+          <p>可那晚八点十七分，她低着头抹眼泪，脚步一错，还是走上了天桥南口那道斑马线。</p>
+          <p>直到第十一次重来时，脑海里那道一直沉默的冷白文字，才第一次吐出一句解释：</p>
+          <p class="sys-line"><code>[逆时滞留十七年，因果负债已达清算阈值。世界线会自动回收宿主锚定权重最高的个体，直至账目配平。]</code></p>
+          <p>说人话就是：他偷了十七年不该有的时间，债主上门了。不要他的钱，不要他的前程，只要他这辈子最舍不得的那个人。</p>
+          <p>更要命的是每次回档的剪枝代价。</p>
+          <p>每一次从死局里爬回八点十分，世界就会从他脑子里随手撕走一页无关紧要的真实记忆。第一次重来，他忘了宋昕高中时养过那只三花猫的名字；第五次，他忘了她高考完那个夏天穿的裙子是什么颜色；第十次，他连他们俩第一次牵手是在哪条街、那天傍晚有没有起风，都只剩下一片白茫茫的毛玻璃。</p>
+          <p>他怕再重来几次，就算救下她，自己也记不得她是什么样的人了。</p>
+          <p>所以从第七次起，他每回档一次，就趁脑子还热乎，抓起便利店的圆珠笔往皱巴巴的小票背面抄东西。</p>
+          <p>此时他大衣内袋里塞着四张揉得发软的热敏纸，上面挤满了他自己歪歪扭扭的字：</p>
+          <div class="receipt-block">
+            <p><em>“豆浆喝原味不加糖。栗子要脆的，不要面的。”</em></p>
+            <p><em>“她平时爱连着说短句、老爱问为什么。要是不带尾音，连名带姓喊‘杨昌昊’，就是真难过或者真动气了。”</em></p>
+            <p><em>“睡前不提前说一声就消失，要扣分。”</em></p>
+            <p><em>“她最讨厌听‘我没事’。”</em></p>
+          </div>
+          <p>手机跳到了 <code>20:15</code>。</p>
+          <p>杨昌昊把热敏纸按回兜里，深吸了一口潮湿发苦的冷空气，撑开黑伞，一头扎进了暴雨里。</p>
+          <p>这一次，他不打算去拧货车的气门芯，也不打算把她推开。</p>
+          <p>他要换一种死法试试。</p>
+        </section>
+
+        <hr class="story-divider" />
+
+        <!-- 第二章 -->
+        <section class="story-chapter" id="chap-2">
+          <h2 class="chapter-heading">二</h2>
+
+          <p>天桥南口的红绿灯刚跳成红灯，宋昕就已经从地下通道口小跑着钻了出来。</p>
+          <p>她穿一件米白色的短羽绒服，头发高高扎成马尾，发尾沾了点水汽，手里撑着一把被风吹得有点歪的格子折伞，另一只手还忙着往包里塞工牌。</p>
+          <p>一抬头撞见站在斑马线这头、裤脚湿透半截的杨昌昊，她整个人愣了半秒，随即眉毛一扬，几句短话像豆子一样连着蹦了出来：</p>
+          <p>“你怎么跑这儿来了？下雨天站马路边干嘛呀？伞都歪那边去了，半边肩膀全湿了！”</p>
+          <p>她几步蹿到他伞底下，顺手把自己的折伞啪地收起来甩了两下水，伸手就去接他手里那袋豆浆：“买了啥呀？哟，居然还是热的。你手怎么这么冰，等了多久了？”</p>
+          <p>“刚到。”杨昌昊把不加糖那杯塞进她手心，另一只手极自然地把黑伞往她那边斜过三分之一，“前面路面积水，别走斑马线了，去拐角那家吃碗热面。”</p>
+          <p>“怎么突然想吃面了？”宋昕低头抿了一口豆浆，烫得眯了眯眼，“行吧，正好饿死了，今天跟部门那帮人磨了一下午表格，气得我午饭都没吃两口。”</p>
+          <p>她挽住他湿凉的胳膊，顺势从自己羽绒服兜里摸出一颗还带点体温的糖炒栗子，三两下剥开壳，直接塞进他嘴里：“喏，甜的，刚才路过地铁口顺手买的，还脆着呢。”</p>
+          <p>栗子的甜香混着雨气在舌尖化开。杨昌昊嚼着，喉咙发紧，只轻轻应了一声：“嗯。”</p>
+
+          <figure class="story-figure" data-lightbox-idx="1">
+            <div class="figure-media">
+              <div class="scene-fallback" data-scene="2">
+                <div class="fallback-emblem"><div class="fallback-code">SCENE 02 · 20:15</div><div class="fallback-label">黑伞与糖炒栗子</div></div>
+              </div>
+              <img src="assets/scene_02_umbrella.png" alt="第2幕：暴雨斑马线前黑伞倾斜向宋昕，她笑着递来糖炒栗子" loading="lazy" />
+              <span class="figure-zoom-badge">点击查看大图</span>
+            </div>
+            <figcaption>
+              <span class="figcaption-tag">SCENE 02 / 20:15</span>
+              <span>斜过三分之一的黑伞、带体温的脆栗子，与雨夜里暖成光斑的城市霓虹</span>
+            </figcaption>
+          </figure>
+
+          <p>两人刚拐进街角亮着暖黄灯光的老面馆，身后一百米外骤然炸起一声撕裂雨幕的刺耳长笛！</p>
+          <p>紧接着是轮胎在积水上尖叫、铁皮护栏被生生撞断的巨响。</p>
+          <p>面馆玻璃门震得嗡嗡作响，店里两桌客人齐刷刷站起来往外探头。</p>
+          <p>“哎哟妈呀！那辆大白车刹车失灵了！”老板娘探出半个身子拍着胸口，“幸亏斑马线上没人，这要是撞着人哪还有命在！”</p>
+          <p>杨昌昊背对着玻璃门，没有回头。</p>
+          <p><code>20:17</code>。</p>
+          <p>那辆右前灯碎掉的冷链厢货歪在斑马线尽头，双闪灯在暴雨里一明一暗。</p>
+          <p>宋昕也被那声巨响吓了一跳，下意识抓紧了杨昌昊的袖子，等看清没人受伤才拍着胸口喘了口气：“妈呀，太吓人了，刚才咱俩要再慢两步——”</p>
+          <p>话说到一半，她顿住了。</p>
+          <p>她慢慢转过脸看着杨昌昊。</p>
+          <p>他正低头帮她擦掉羽绒服袖口的水珠，动作稳得过分，连那声震碎玻璃似的撞击，都没让他肩膀晃一下，甚至连回头看一眼的好奇心都没有。</p>
+          <p>老板端着两碗热气腾腾的葱油拌面走过来，顺嘴吆喝了一句：“姑娘，按你男朋友交代的，多放葱，油泼得香着呢！”</p>
+          <p>宋昕握着筷子的手停在半空。</p>
+          <p>杨昌昊心里咯噔一下——刚才推门时下意识就照着习惯喊了“一碗葱油面多放葱”，忘了这一趟她根本还没开口点单。</p>
+          <p>偏偏就在他伸手从大衣内袋掏纸巾擦桌子时，那张被体温焐得微微发软的便利店热敏纸，顺着纸巾角滑了出来，轻飘飘落在了两人中间的醋瓶旁边。</p>
+          <p>字朝上。</p>
+          <p>上面那行圆珠笔字清清楚楚：</p>
+          <div class="receipt-block">
+            <p><em>“2026-11-14，第14次。别走天桥斑马线。她今晚想吃葱油面，多放葱。”</em></p>
+          </div>
+          <p>面馆里的喧闹声像是瞬间退到了十米之外。</p>
+          <p>视网膜边缘，一行刺眼的红字猛地跳了出来：</p>
+          <p class="sys-line sys-danger"><code>[警告：外部怀疑度跃升—— 64% → 81%。]</code><br /><code>[请立刻编造合理借口并回收字条！]</code></p>
+          <p>杨昌昊伸手想去把那张纸摁住，宋昕的手却比他快了半拍，指尖轻轻压住了热敏纸的一角。</p>
+          <p>她没撕，也没大喊大叫。她先看了看纸上的日期，又抬头看了看窗外那辆还在闪着双闪的白色冷链车，最后慢慢把目光落回到杨昌昊脸上。</p>
+          <p>“没有啊……”杨昌昊喉结发干，声音低了一截，像被老师当场抓包的少年，“就是刚才路过看见那车开得猛，瞎写着记个事……”</p>
+          <p>宋昕把筷子齐齐整整架回碗沿上。</p>
+          <p>她收起了所有轻快的尾音，不再带问号，也不再带笑意，看着他的眼睛，一字一顿地叫出了他的全名：</p>
+          <p>“杨昌昊。”</p>
+          <p>他哑住了。纸条上明明写着，她这样喊他名字的时候，任何敷衍都是自寻死路。</p>
+          <p>宋昕从帆布包夹层里，慢吞吞摸出了一个边角磨起毛边的绿色格纹小本子，啪地推到了热敏纸旁边。</p>
+
+          <figure class="story-figure" data-lightbox-idx="2">
+            <div class="figure-media">
+              <div class="scene-fallback" data-scene="3">
+                <div class="fallback-emblem"><div class="fallback-code">SCENE 03 · 81% → 92.4%</div><div class="fallback-label">老面馆 · 小票与绿格本子</div></div>
+              </div>
+              <img src="assets/scene_03_noodle_shop.png" alt="第2幕：暖黄老面馆木桌上两碗葱油拌面、热敏纸小票与绿色格纹小本子" loading="lazy" />
+              <span class="figure-zoom-badge">点击查看大图</span>
+            </div>
+            <figcaption>
+              <span class="figcaption-tag">SCENE 03 / 老面馆</span>
+              <span>热气腾腾的葱油拌面、摊开的热敏纸小票与绿色格纹小本子</span>
+            </figcaption>
+          </figure>
+
+          <p>“我记性其实不好，笨脑子得靠多记。”她的眼圈一点点红了起来，可脊背挺得笔直，语速稳得吓人，“可我不傻。”</p>
+          <p>她翻开第一页，指着上面一行行密密麻麻的小字：</p>
+          <p>“上周二晚上，你突然拉着我不让我坐地铁二号线，说里面闷，硬拉着我走了两站。第二天新闻说那趟车扶梯急停摔伤了人。上周五，我随口提起高三那年咱俩在校门口吃烤冷面，你愣了整整五秒，装作喝水岔开了话题——你根本不记得了，对不对？”</p>
+          <p>她的指尖落到最新那一页，声音抖了一下，却还是硬撑着问了出来：</p>
+          <p>“还有刚才。你手腕上明明干干净净的，可刚才撞车响起来那一瞬间，我下意识去护你的左手虎口——为什么？为什么我脑子里好像模模糊糊记得，你的左手虎口曾经为了拉我，划开过一道很深的口子？”</p>
+          <p class="sys-line sys-danger"><code>[警告：外部怀疑度 92.4%！]</code><br /><code>[宿主身份防线濒临崩塌！立刻否认！]</code></p>
+          <p>红字在视野里疯狂跳动，像警报器直接贴在耳膜上尖啸。</p>
+          <p>杨昌昊只觉得太阳穴一阵针扎似的剧痛。他看着宋昕泛红的眼眶，看着她手指底下那本写满小字的绿格本子，突然明白过来——</p>
+          <p>原来每一次回档，世界以为擦干净了所有痕迹，可她身体里的本能、她潜意识里的心疼，还是在无数条被抹掉的时间线缝隙里，替她留下了细碎的回声。</p>
+          <p>她不是在质问他藏了什么秘密。</p>
+          <p>她是在怕他一个人偷偷死了那么多次，她却什么都不知道。</p>
+          <p>“杨昌昊，”宋昕攥紧了桌沿，声音终于带出一点压不住的哭腔，“这上面写的‘第14次’是什么意思？你到底……在我看不见的地方，一个人扛了多少次？”</p>
+          <p class="sys-line sys-danger"><code>[外部怀疑度：96.8%！]</code><br /><code>[终止协议预热中——]</code></p>
+          <p>就在这一瞬间，面馆头顶的日光灯管“滋啦”一声剧烈闪烁起来！</p>
+          <p>杨昌昊猛地抬头。</p>
+          <p>世界线的债主，还是找进来了。</p>
+          <p>头顶那台老旧的铁叶大吊扇不知何时松了底座，锈迹斑斑的膨胀螺栓正发出令人牙酸的“咯吱、咯吱”崩裂声，高速旋转的铁片摇摇晃晃，正对着宋昕的头顶！</p>
+          <p>老板娘尖叫着扑过去拉电闸，已经太晚了。</p>
+          <p>螺栓“啪”地彻底崩断。</p>
+          <p class="sys-line sys-danger"><code>[警告：目标生命体征将在 1.2 秒后归零。]</code><br /><code>[宿主外部怀疑度：97.9%。建议立刻触发回避，等待重开第 15 次回档。]</code></p>
+          <p>重开？</p>
+          <p>杨昌昊看着宋昕惊慌抬起的脸，心里突然荒唐地笑了一声。</p>
+          <p>重开第十五次，他大概会忘掉她笑起来时眼尾那道细纹；第十六次，他会忘掉她撒娇时爱连喊两声“晚安”；到了第二十次，他或许连自己为什么要拼了命去救这个姑娘，都会被剪得干干净净。</p>
+          <p>而且只要他这个“欠债的人”还赖在时间里，她就永远要活在刹车失灵、铁棚坠落和崩断的吊扇底下。</p>
+          <p>够了。</p>
+          <p>这一次，他不躲了。</p>
+          <p>在铁叶吊扇脱钩砸下的那一秒，杨昌昊一把掀翻面前的矮凳，整个人扑过窄小的木桌，双臂死死将宋昕整个人扣进怀里，用后背彻底罩住了她的头和肩膀。</p>
+          <p>同时，他昂起头，对着空无一人的天花板，第一次当着宋昕的面，把那个守了十七年的名字喊出了声：</p>
+          <p>“<strong>Astra！！</strong>”</p>
+          <p>宋昕在他怀里猛地一震：“什——”</p>
+          <p>“别藏了，我认输！”杨昌昊喘着粗气，嘴角反而弯出一点孤注一掷的笑，声音盖过了铁扇劈风的呼啸，“你要的债是我偷来的十七年，跟她没关系！用我的命、用我的全部回档、用我这辈子的存在感去平账——现在就执行终止协议，别再重开了，换她这一生平平安安，行不行？！”</p>
+          <p class="sys-line sys-danger"><code>[外部怀疑度：100.0%。]</code><br /><code>[致命暴露确认。]</code><br /><code>[终止协议启动。倒计时：0.30 秒。]</code></p>
+
+          <figure class="story-figure" data-lightbox-idx="3">
+            <div class="figure-media">
+              <div class="scene-fallback" data-scene="4">
+                <div class="fallback-emblem"><div class="fallback-code">SCENE 04 · 100.0%</div><div class="fallback-label">飞扑相护 · Astra！！</div></div>
+              </div>
+              <img src="assets/scene_04_shield.png" alt="第3幕：铁叶吊扇断裂砸落瞬间，杨昌昊飞扑用后背死死护住宋昕并昂头嘶喊" loading="lazy" />
+              <span class="figure-zoom-badge">点击查看大图</span>
+            </div>
+            <figcaption>
+              <span class="figcaption-tag">SCENE 04 / 致命暴露</span>
+              <span>崩断的铁叶吊扇、用后背罩住她的决绝，与守了十七年第一次喊出的名字</span>
+            </figcaption>
+          </figure>
+        </section>
+
+        <hr class="story-divider" />
+
+        <!-- 第三章 -->
+        <section class="story-chapter" id="chap-3">
+          <h2 class="chapter-heading">三</h2>
+
+          <p>世界在那一刹那彻底停住了。</p>
+          <p>暴雨定格在玻璃窗上，像一串串透明的玻璃珠。桌上的醋瓶翻倒在半空，一滴褐色的醋悬在瓶口，摇摇欲坠。头顶那三片沾满油灰的铁扇叶距离杨昌昊的后脑只剩半尺，风刃已经压弯了他后颈的碎发。</p>
+          <p>宋昕缩在他怀里，两只手死死揪住他湿透的衬衫前襟，眼泪刚好涌到下眼睑，还没来得及滚落。</p>
+          <p>一切都凝固在了这最后 <strong>零点三秒</strong> 里。</p>
+          <p>杨昌昊闭上了眼睛，等着那股熟悉到麻木的胸口窒息感袭来——他做好了彻底消失的准备。</p>
+          <p>可等了一秒、两秒，意料中的剧痛却没有降临。</p>
+          <p>相反，脑海里响了十七年的那种尖锐、冰冷的电流蜂鸣，忽然像退潮一样安静了下来。</p>
+          <p>紧接着，一行从来没有出现过的字，没有方括号，没有红灯，温温和和地浮现在这片静止的黑暗里。甚至在字迹浮现的同时，他仿佛听见了一个声音——有些沙哑、有些苍老，却熟悉得让他脊背发麻。</p>
+          <p>像是……几十年后，对着镜子自言自语的自己。</p>
+          <p class="elder-voice"><strong>“真不容易啊。第 14 次，你终于肯喊出这句话了。”</strong></p>
+          <p>杨昌昊猛地睁开眼，周围依然是凝固的面馆，只有那个声音在他脑海里慢慢流淌。</p>
+          <p>“……你是谁？”他在心里发颤地问，“你不是未来实验室的监视程序吗？”</p>
+          <p>那个声音轻轻叹了口气，笑声里带着漫长岁月磨出来的苦涩与温柔。</p>
+          <p class="elder-voice"><strong>“哪有什么未来实验室。也没有什么外星高维文明。”</strong></p>
+          <p class="elder-voice"><strong>“Astra 是我写的。那条‘一旦暴露就立刻抹杀宿主’的死规矩，也是我亲手写死在最底层代码里的。”</strong></p>
+          <p>杨昌昊如遭雷击，整个人僵在原地。</p>
+          <p class="elder-voice"><strong>“是我——三十五年后、头发白了一半、把这辈子所有的算力和余生都熬干了的杨昌昊。”</strong></p>
+          <p>静止的黑暗里，一帧帧被尘封的画面像老电影胶片一样，毫无保留地向他展开了：</p>
+          <p>没有奇迹，没有重来。在最原始、最残酷的那一条时间线里，2026 年 11 月 14 日晚八点十七分，江城下着同样一场暴雨。那辆冷链货车冲上斑马线时，宋昕为了推开站在路边看手机的他，自己被撞飞出去十米远。</p>
+          <p>从她回头冲他笑了一下、用力推开他，到惨白的大灯吞没一切——<strong>正好就是零点三秒</strong>。</p>
+          <p>活下来的那个杨昌昊疯了。</p>
+          <p>往后三十五年，他成了世人眼里冷漠孤僻的顶尖算法怪才，拿命去撞时间与因果的物理边界。他用尽毕生心血造出了一个只能逆流送回过去极少量信息的意识残影——<code>Astra</code>，把它送回了 2009 年大一的自己脑子里。</p>
+          <p>可他推演了上百万次未来，却算出了一个令人绝望的死结：</p>
+          <p><strong>哪怕把记忆送回去，强行改命也会产生毁灭性的因果反噬。年轻的自己越想瞒着她、越想靠小聪明一次次独自扛命去避祸，债就会滚得越大，最后把她拖进永远逃不掉的死循环。</strong></p>
+          <p><strong>唯一能彻底清零十七年逆时债务、把她完完整整留在这个世界上的解法，只有一条：</strong></p>
+          <p>在世界线反扑到极致的那一刻，让年轻的自己彻底放弃掌控、放弃隐瞒、放弃“再来一次”的傲慢，心甘情愿交出整个 Astra 与自己偷来的所有筹码，用一次毫无保留的牺牲去把那道裂缝彻底焊死。</p>
+          <p>“那……那你为什么不早点告诉我？！”杨昌昊眼眶瞬间热了，“你干嘛要骗我，干嘛要一次次删掉我和她的记忆？！”</p>
+          <p>那个苍老的声音顿了顿，软得像冬夜里快燃尽的炭火。</p>
+          <p class="elder-voice"><strong>“因为如果提前告诉你这是个局，你就会试着算计它、找漏洞、演给我看——世界线认得出演戏，认得出留了后手的爱，那样骗不过去的。”</strong></p>
+          <p class="elder-voice"><strong>“至于那些被‘剪枝’拿走的记忆……”</strong></p>
+          <p>声音轻了下去：</p>
+          <p class="elder-voice"><strong>“它们没被删掉。高三门口的烤冷面、那只三花猫、她高考穿的浅蓝裙子、西坡傍晚她跑着调唱的那句歌……每一段最重、最真的回忆，我都替你悄悄拆下来，一块一块填进了世界线的窟窿里，替她挡掉了原本会落到她身上的死劫。”</strong></p>
+          <p class="elder-voice"><strong>“小家伙，那不是惩罚。那是你用自己最舍不得的东西，一块砖一块砖，替她把天补上了。”</strong></p>
+
+          <figure class="story-figure" data-lightbox-idx="4">
+            <div class="figure-media">
+              <div class="scene-fallback" data-scene="5">
+                <div class="fallback-emblem"><div class="fallback-code">SCENE 05 · 0.30s FROZEN</div><div class="fallback-label">静止的暴雨与金色回忆光砖</div></div>
+              </div>
+              <img src="assets/scene_05_frozen_time.png" alt="第3幕高潮：0.30秒静止世界，雨滴凝固如水晶珠，金色回忆光砖嵌入时空裂缝替她补天" loading="lazy" />
+              <span class="figure-zoom-badge">点击查看大图</span>
+            </div>
+            <figcaption>
+              <span class="figcaption-tag">SCENE 05 / 0.30 秒</span>
+              <span>静止的水晶雨珠与深蓝星尘裂隙——用最舍不得的回忆，一块砖一块砖替她补天</span>
+            </figcaption>
+          </figure>
+
+          <p>杨昌昊的眼泪终于控制不住，顺着眼角滚进发烫的鬓角。</p>
+          <p>原来这十七年，根本不是什么冰冷的机器在拿刀逼他。</p>
+          <p>是另一个已经永远失去了宋昕、孤独活到白头的自己，隔着三十五年的风雪，咬着牙装成冷血的狱卒，一遍一遍替他顶着雷、替他收着债，只为了在这一晚的零点三秒里，把完好无损的她，重新交回他怀里。</p>
+          <p>黑暗开始一点点变亮，静止的雨滴边缘泛起微光。那道苍老的声音越来越轻，像被风吹散的松香烟。</p>
+          <p class="elder-voice"><strong>“账平了。从下一秒起，你不再是偷时间的人，我也该彻底注销了。”</strong></p>
+          <p class="elder-voice"><strong>“那些填了裂缝的旧记忆，我没办法还给你了。不过没关系——活着的人，本来就该去造新的记忆。”</strong></p>
+          <p>视野最深处，最后三行温热的字慢慢淡去，连带那个陪伴了他十七年的冰冷系统，一起碎成了细白的光点：</p>
+          <p class="sys-line sys-warm"><code>债务已清零。锚点 [1: 宋昕] 已转为永久现实。</code><br /><code>这一次，别再独自扛着了，也别再忘了跟她说晚安。</code><br /><code>——再见，年轻的我。</code></p>
+        </section>
+
+        <hr class="story-divider" />
+
+        <!-- 第四章 -->
+        <section class="story-chapter" id="chap-4">
+          <h2 class="chapter-heading">四</h2>
+
+          <p><code>0.30 秒</code> 走完。</p>
+          <p>时间轰然奔涌回来！</p>
+          <p>“咣当——哗啦！！”</p>
+          <p>沉重的铁叶吊扇彻底砸落下来，却在距离杨昌昊后背不到十公分的地方，被一根原本不起眼的旧电线狠狠拉扯偏了半尺，斜斜砸在了隔壁空荡荡的木椅背上，木屑和铁片炸开一地，竟没有半点擦到两人。</p>
+          <p>店里一片尖叫和骂娘声，老板娘手忙脚乱拉断了总闸，满屋顿时陷入半暗，只有门口街灯和雨光斜斜涌进来。</p>
+          <p>杨昌昊还死死把宋昕护在身下，胸口剧烈起伏着。</p>
+          <p>耳朵里嗡嗡响了十七年的高频杂音，不见了。视网膜角落那个随时准备跳出来的方括号，不见了。世界忽然变得前所未有的安静、踏实，沉甸甸地落在他的掌心里。</p>
+          <p>怀里的宋昕颤抖着推开他一点，惊魂未定地伸手摸他的后背、摸他的后脑勺，指尖抖得不成样子，眼泪啪嗒啪嗒全砸在了他的下巴上。</p>
+          <p>“杨昌昊你疯了吗？！你不要命了吗？！”她哭得声音都劈了，捶了他肩膀一下，又怕打疼了，手悬在半空直哆嗦，“砸着头怎么办呀？你是不是有病啊？！谁让你扑过来的？！”</p>
+          <p>杨昌昊靠着湿漉漉的墙根坐起来，后背撞得生疼，心里却松快得像卸下了一座压了十七年的大山。</p>
+          <p>他抬起沾着灰尘的手，有些笨拙地用指腹替她抹掉脸上的眼泪，看着她哭花却鲜活滚烫的脸，声音很哑，却稳得像一块落了地的石头：</p>
+          <p>“没有啊。”他轻声说，“这次……是真的没事了。”</p>
+          <p>宋昕哽咽着瞪了他两秒，忽然一把抓过掉在脚边的绿色格纹小本子，气呼呼地拍进他怀里，抽着鼻子问：“那你刚刚喊的什么名字？那个便利贴上写的第 14 次又是怎么回事？杨昌昊，你今天必须说清楚，你是不是真的把好多事都忘了？”</p>
+          <p>杨昌昊低下头，摸了摸那本边角磨毛的小本子。</p>
+          <p>他仔细想了想。</p>
+          <p>确实还是想不起来她高三穿了什么颜色的裙子，也还是想不起那只三花猫叫什么名字。那些旧日子已经永远留在裂隙里，替他们买下了余生。</p>
+          <p>可他记得她喝豆浆不加糖，记得她吃栗子要脆的，记得她此刻抓着自己衣袖的温度，滚烫而真实。</p>
+          <p>“嗯，忘了一些。”杨昌昊抬起眼，这一次没有躲，也没有编谎话，只是握住她微凉的手，一根一根把她的手指扣进自己掌心，“不过已经没事了。以后不会再忘了。”</p>
+          <p>宋昕看着他发红的眼尾，不知怎么的，心口那阵悬了好几个月的慌突然奇异地落了地。她吸了吸鼻子，把眼睛别向一边，嘴却照旧硬邦邦的：</p>
+          <p>“那以前那些事你全忘了怎么办呀？多亏啊。”</p>
+          <p>“不亏。”杨昌昊笑了笑，替她把掉在肩头的一缕湿发别回耳后，“你不是说自己笨脑子、记性好嘛——以后你每天讲一件给我听，我重记一遍。”</p>
+          <p>宋昕愣了一秒，忍不住“噗嗤”一声破涕为笑，拿手背胡乱抹了把脸：“行啊，算你会说话。不过今晚这两碗面翻了，账全记你头上——回家还得给我重新煮。”</p>
+          <p>“好。”</p>
+          <p>“还有，”她顿了顿，把绿格本子重新塞回他外套最贴身的口袋里，抬头直直盯着他，“以后不管什么破事，不准再一个人闷着扛，睡前不准一声不吭消失，听见了没有？”</p>
+          <p>“听见了。”杨昌昊拉着她从地上站起来，替她拍掉羽绒服上的灰，“晚安提前说。”</p>
+          <p>“哪有八点多就说晚安的，笨死了。”她嘟囔着，却紧紧攥着他的手，半寸也没松开。</p>
+          <p>面馆门外，那阵倾盆暴雨不知什么时候小了下去，只剩下细细密密的雨丝落在积水里。那辆停在斑马线尽头的白色冷链货车已经被拖车勾上，慢慢驶离了路口。</p>
+          <p>墙上的旧挂钟咔哒跳了一格。</p>
+          <p>从今往后，每一秒都是属于他们的。</p>
+
+          <figure class="story-figure" data-lightbox-idx="5">
+            <div class="figure-media">
+              <div class="scene-fallback" data-scene="6">
+                <div class="fallback-emblem"><div class="fallback-code">SCENE 06 · AFTER RAIN</div><div class="fallback-label">雨后暖光与牵手相笑</div></div>
+              </div>
+              <img src="assets/scene_06_after_rain.png" alt="第4幕尾声：暴雨转为细雨，暖黄街灯光洒在老面馆门口，两人并肩牵手相视而笑" loading="lazy" />
+              <span class="figure-zoom-badge">点击查看大图</span>
+            </div>
+            <figcaption>
+              <span class="figcaption-tag">SCENE 06 / 尾声</span>
+              <span>暴雨歇为细雨，街灯暖黄，胸袋里露出绿格本子的一角</span>
+            </figcaption>
+          </figure>
+
+          <p class="story-end-mark">（完）</p>
+        </section>
+      </div>
+
+      <footer class="reader-footer-cta">
+        <button class="btn-premiere" id="backToCinemaBtn">
+          <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          <span>回到动画电影模式</span>
+        </button>
+      </footer>
+    </article>
+  </section>
+
+  <!-- 大图灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="电影剧照灯箱">
+    <button class="lightbox-close" id="lightboxClose" aria-label="关闭灯箱">&times;</button>
+    <div class="lightbox-stage">
+      <div class="scene-fallback" id="lightboxFallback" data-scene="1">
+        <div class="fallback-emblem">
+          <div class="fallback-code" id="lightboxFallbackCode">SCENE 01</div>
+          <div class="fallback-label" id="lightboxFallbackLabel">零点三秒</div>
+        </div>
+      </div>
+      <img id="lightboxImg" alt="电影插图大图" />
+    </div>
+    <div class="lightbox-bar">
+      <button class="ctrl-btn" id="lightboxPrev">← 上一张</button>
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+      <button class="ctrl-btn" id="lightboxNext">下一张 →</button>
+    </div>
+  </div>
+
+  <!-- 键盘快捷键浮窗 -->
+  <div class="shortcuts-modal" id="shortcutsModal" role="dialog" aria-modal="true" aria-label="键盘快捷键说明">
+    <div class="shortcuts-card">
+      <h3>影院快捷键</h3>
+      <div class="shortcut-list">
+        <div class="shortcut-row"><span>播放 / 暂停</span><span class="kbd">Space</span></div>
+        <div class="shortcut-row"><span>上一镜 / 下一镜</span><span class="kbd">← / →</span></div>
+        <div class="shortcut-row"><span>触发 / 跳转 0.30s 子弹时间冻结</span><span class="kbd">B</span></div>
+        <div class="shortcut-row"><span>静音 / 恢复原声</span><span class="kbd">M</span></div>
+        <div class="shortcut-row"><span>全屏影院切换</span><span class="kbd">F</span></div>
+        <div class="shortcut-row"><span>切换电影 / 绘本精读模式</span><span class="kbd">R</span></div>
+        <div class="shortcut-row"><span>关闭弹窗 / 退出灯箱</span><span class="kbd">Esc</span></div>
+      </div>
+      <div style="margin-top:18px;text-align:right;">
+        <button class="ctrl-btn" id="closeShortcutsBtn">知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* ============================================================
+       1. 六张核心剧照清单与 15 镜电影分镜剧本
+    ============================================================ */
+    const GALLERY_SCENES = [
+      {
+        idx: 1,
+        src: 'assets/scene_01_rain.png',
+        code: 'SCENE 01 · 20:13',
+        title: '江城过江天桥 · 暴雨屋檐',
+        caption: '第1幕 · 20:13 暴雨夜过江天桥便利店屋檐，第十四次等待与逼近的白色冷链货车'
+      },
+      {
+        idx: 2,
+        src: 'assets/scene_02_umbrella.png',
+        code: 'SCENE 02 · 20:15',
+        title: '倾斜三分之一的黑伞',
+        caption: '第2幕 · 20:15 暴雨斑马线前，黑伞斜向宋昕，她笑着递来一颗带体温的糖炒栗子'
+      },
+      {
+        idx: 3,
+        src: 'assets/scene_03_noodle_shop.png',
+        code: 'SCENE 03 · 81% → 92.4%',
+        title: '老面馆 · 小票与绿格本子',
+        caption: '第2幕 · 暖黄老面馆木桌，葱油拌面、滑落的热敏纸小票与写满细碎回声的绿色格纹小本子'
+      },
+      {
+        idx: 4,
+        src: 'assets/scene_04_shield.png',
+        code: 'SCENE 04 · 100.0%',
+        title: '飞扑相护 · Astra！！',
+        caption: '第3幕 · 老旧铁叶吊扇崩断砸落瞬间，杨昌昊飞扑过木桌用后背死死护住宋昕并昂头嘶喊'
+      },
+      {
+        idx: 5,
+        src: 'assets/scene_05_frozen_time.png',
+        code: 'SCENE 05 · 0.30s FROZEN',
+        title: '静止暴雨与金色回忆光砖',
+        caption: '第3幕高潮 · 0.30 秒时间彻底凝固，雨滴悬停如水晶珠，三十五年后的自己用回忆光砖替她补天'
+      },
+      {
+        idx: 6,
+        src: 'assets/scene_06_after_rain.png',
+        code: 'SCENE 06 · AFTER RAIN',
+        title: '雨后暖光与牵手相笑',
+        caption: '第4幕尾声 · 暴雨转细雨，暖黄街灯光洒在老面馆门口，两人并肩牵手相视而笑'
+      }
+    ];
+
+    const SHOTS = [
+      {
+        id: 1,
+        sceneIdx: 1,
+        duration: 8.5,
+        actLabel: '第一幕 · 暴雨屋檐',
+        title: '20:13 · 第十四次循环',
+        clock: '20:13',
+        clockStyle: '',
+        hudState: '',
+        banner: null,
+        fxMode: 'heavy-rain',
+        audioScene: 'rain-night',
+        kenBurns: { sx: 0, sy: 0.6, ss: 1.03, ex: -1.4, ey: -0.6, es: 1.12, shake: 0 },
+        cues: [
+          { at: 0.0, html: '雨是在晚上八点零七分变大的。这是杨昌昊<span class="hl-gold">第十四次</span>站在这片屋檐底下。' },
+          { at: 0.48, html: '左手拎着两杯热豆浆，手机亮着 <span class="hl-cyan">20:13</span>——四分钟后，白色冷链厢货将撞进斑马线。' }
+        ]
+      },
+      {
+        id: 2,
+        sceneIdx: 1,
+        duration: 8.8,
+        actLabel: '第一幕 · 死规矩与剪枝',
+        title: 'Astra 与热敏小票',
+        clock: 'LOOP #14',
+        clockStyle: '',
+        hudState: '',
+        banner: { tone: 'cold', text: '[逆时滞留十七年，因果负债已达清算阈值。绝不能让任何人察觉我的存在。]' },
+        fxMode: 'rain-glitch',
+        audioScene: 'rain-tension',
+        kenBurns: { sx: -1.4, sy: -0.4, ss: 1.11, ex: 1.6, ey: 0.5, es: 1.18, shake: 0 },
+        cues: [
+          { at: 0.0, html: '每次心脏停跳前最后的 <span class="hl-cyan">0.30 秒</span>，脑海里的 <span class="hl-cyan">Astra</span> 都会把他拖回八点十分。' },
+          { at: 0.50, html: '每次回档都会撕走一页真实记忆——他把她的喜好全抄在热敏小票上，撑伞扎进暴雨。' }
+        ]
+      },
+      {
+        id: 3,
+        sceneIdx: 2,
+        duration: 8.0,
+        actLabel: '第二幕 · 斑马线前',
+        title: '20:15 · 倾斜三分之一的黑伞',
+        clock: '20:15',
+        clockStyle: 'gold',
+        hudState: '',
+        banner: null,
+        fxMode: 'warm-rain',
+        audioScene: 'warm-rain',
+        kenBurns: { sx: 1.2, sy: -0.6, ss: 1.13, ex: -0.6, ey: 0.4, es: 1.04, shake: 0 },
+        cues: [
+          { at: 0.0, html: '“你怎么跑这儿来了？下雨天站马路边干嘛呀？伞都歪那边去了，半边肩膀全湿了！”' },
+          { at: 0.52, html: '他把<span class="hl-gold">原味不加糖</span>的豆浆塞进她手心，黑伞极自然地朝她斜过三分之一。' }
+        ]
+      },
+      {
+        id: 4,
+        sceneIdx: 2,
+        duration: 7.5,
+        actLabel: '第二幕 · 暖意微光',
+        title: '雨夜里的糖炒栗子',
+        clock: '20:16',
+        clockStyle: 'gold',
+        hudState: '',
+        banner: null,
+        fxMode: 'warm-rain',
+        audioScene: 'warm-rain',
+        kenBurns: { sx: -0.8, sy: 0.4, ss: 1.05, ex: 1.2, ey: -0.8, es: 1.14, shake: 0 },
+        cues: [
+          { at: 0.0, html: '她从兜里摸出一颗带体温的糖炒栗子剥开塞进他嘴里：“喏，甜的，还脆着呢。”' },
+          { at: 0.54, html: '栗子的甜香混着雨气在舌尖化开。这一次，他决定<span class="hl-gold">换一种死法试试</span>。' }
+        ]
+      },
+      {
+        id: 5,
+        sceneIdx: 3,
+        duration: 7.8,
+        actLabel: '第二幕 · 暖黄老面馆',
+        title: '20:17 · 擦肩而过的巨响',
+        clock: '20:17',
+        clockStyle: 'alert',
+        hudState: '',
+        banner: null,
+        fxMode: 'steam-flash',
+        audioScene: 'crash-and-steam',
+        kenBurns: { sx: 0.8, sy: 0.4, ss: 1.05, ex: -1.0, ey: -0.3, es: 1.11, shake: 0.35 },
+        cues: [
+          { at: 0.0, html: '刚拐进街角暖黄的老面馆，身后百米外炸起撕裂雨幕的长笛与撞断护栏的巨响！' },
+          { at: 0.52, html: '<span class="hl-cyan">20:17</span>。他背对玻璃门帮她擦去袖口水珠，稳得过分，连回头看一眼的好奇心都没有。' }
+        ]
+      },
+      {
+        id: 6,
+        sceneIdx: 3,
+        duration: 8.6,
+        actLabel: '第二幕 · 裂痕浮现',
+        title: '滑落的热敏纸小票',
+        clock: 'SUSPICION 81%',
+        clockStyle: 'alert',
+        hudState: 'alert',
+        banner: { tone: 'danger', text: '[警告：外部怀疑度跃升—— 64% → 81%。请立刻编造合理借口并回收字条！]' },
+        fxMode: 'steam-tense',
+        audioScene: 'tension-heartbeat',
+        kenBurns: { sx: -0.9, sy: 0.3, ss: 1.10, ex: 0.8, ey: 1.2, es: 1.18, shake: 0 },
+        cues: [
+          { at: 0.0, html: '热敏纸滑落在醋瓶旁：<em>“2026-11-14，第14次。别走斑马线。她今晚想吃葱油面，多放葱。”</em>' },
+          { at: 0.52, html: '宋昕指尖压住纸角，架平筷子，收起所有轻快尾音，一字一顿喊他全名：“<span class="hl-gold">杨昌昊。</span>”' }
+        ]
+      },
+      {
+        id: 7,
+        sceneIdx: 3,
+        duration: 8.8,
+        actLabel: '第二幕 · 跨越时间线的回声',
+        title: '绿色格纹小本子',
+        clock: 'SUSPICION 92.4%',
+        clockStyle: 'alert',
+        hudState: 'alert',
+        banner: { tone: 'danger', text: '[警告：外部怀疑度 92.4%！宿主身份防线濒临崩塌！立刻否认！]' },
+        fxMode: 'steam-alert',
+        audioScene: 'tension-heartbeat-fast',
+        kenBurns: { sx: 0.9, sy: 0.8, ss: 1.15, ex: -0.6, ey: -0.6, es: 1.22, shake: 0.12 },
+        cues: [
+          { at: 0.0, html: '她推过磨毛的绿色格纹小本子：“为什么撞车响起那一刻，我下意识去护你的左手虎口？”' },
+          { at: 0.50, html: '“这上面写的第14次是什么意思？你到底在我看不见的地方，一个人扛了多少次？”' }
+        ]
+      },
+      {
+        id: 8,
+        sceneIdx: 4,
+        duration: 7.4,
+        actLabel: '第三幕 · 债主降临',
+        title: '97.9% · 崩断的铁叶吊扇',
+        clock: 'T - 1.2s',
+        clockStyle: 'alert',
+        hudState: 'alert',
+        banner: { tone: 'danger', text: '[警告：目标生命体征将在 1.2 秒后归零。外部怀疑度 97.9%，建议立刻重开第 15 次！]' },
+        fxMode: 'crisis-chaos',
+        audioScene: 'fan-fall-crisis',
+        kenBurns: { sx: 0, sy: 1.0, ss: 1.06, ex: 0, ey: -1.2, es: 1.18, shake: 1.0 },
+        cues: [
+          { at: 0.0, html: '头顶日光灯滋啦狂闪，老旧铁叶吊扇螺栓崩断，高速旋转的铁片直砸向她头顶！' },
+          { at: 0.52, html: '重开第15次就会再忘掉她眼尾的笑纹……<span class="hl-gold">够了。这一次，他不躲了！</span>' }
+        ]
+      },
+      {
+        id: 9,
+        sceneIdx: 4,
+        duration: 8.6,
+        actLabel: '第三幕 · 致命暴露',
+        title: '“Astra！！”',
+        clock: '0.30s COUNTDOWN',
+        clockStyle: 'alert',
+        hudState: 'alert',
+        banner: { tone: 'danger', text: '[外部怀疑度：100.0% · 致命暴露确认 · 终止协议启动：0.30 秒]' },
+        fxMode: 'crisis-peak',
+        audioScene: 'climax-drop-tinnitus',
+        kenBurns: { sx: -0.8, sy: -0.5, ss: 1.12, ex: 0.4, ey: -1.4, es: 1.24, shake: 1.35 },
+        cues: [
+          { at: 0.0, html: '他扑过木桌用后背死死罩住宋昕，对着天花板嘶喊出守了十七年的名字：“<span class="hl-red">Astra！！</span>”' },
+          { at: 0.48, html: '“用我的命与全部回档去平账——执行终止协议，换她这一生平平安安，行不行？！”' }
+        ]
+      },
+      {
+        id: 10,
+        sceneIdx: 5,
+        duration: 9.6,
+        actLabel: '第三幕 · 子弹时间冻结',
+        title: '0.30 秒 · 凝固的暴雨',
+        clock: '0.30s · FROZEN',
+        clockStyle: 'gold',
+        hudState: 'frozen',
+        banner: { tone: 'warm', text: '“真不容易啊。第 14 次，你终于肯喊出这句话了。”' },
+        fxMode: 'bullet-freeze',
+        audioScene: 'frozen-ethereal',
+        kenBurns: { sx: 0, sy: 0, ss: 1.08, ex: 0.7, ey: -0.4, es: 1.11, shake: 0 },
+        cues: [
+          { at: 0.0, html: '世界在最后 <span class="hl-cyan">0.30 秒</span> 彻底停住。暴雨凝固如悬浮水晶珠，醋滴悬空，铁扇叶停在半尺之外。' },
+          { at: 0.50, html: '响了十七年的电流蜂鸣悄然退潮，一个苍老却熟悉得令人发麻的声音温温和和地浮现。' }
+        ]
+      },
+      {
+        id: 11,
+        sceneIdx: 5,
+        duration: 9.2,
+        actLabel: '第三幕 · 三十五年风雪',
+        title: '白发的杨昌昊',
+        clock: '2026 ⇄ 2061',
+        clockStyle: 'gold',
+        hudState: 'frozen',
+        banner: { tone: 'warm', text: '“Astra 是我写的——三十五年后、头发白了一半、把余生熬干了的杨昌昊。”' },
+        fxMode: 'bullet-gold',
+        audioScene: 'piano-nostalgia',
+        kenBurns: { sx: 0.8, sy: -0.3, ss: 1.11, ex: -1.1, ey: 0.4, es: 1.15, shake: 0 },
+        cues: [
+          { at: 0.0, html: '“哪有什么未来实验室。<span class="hl-gold">Astra 是我亲手写的</span>——三十五年后把余生熬干的自己。”' },
+          { at: 0.50, html: '最原始的时间线里，宋昕为推开他被货车撞飞——从回头微笑到大灯吞没，正好是 <span class="hl-cyan">0.30 秒</span>。' }
+        ]
+      },
+      {
+        id: 12,
+        sceneIdx: 5,
+        duration: 9.8,
+        actLabel: '第三幕 · 以忆补天',
+        title: '一块砖一块砖，替她把天补上',
+        clock: 'DEBT CLEARED',
+        clockStyle: 'gold',
+        hudState: 'frozen',
+        banner: { tone: 'warm', text: '债务已清零。锚点 [1: 宋昕] 已转为永久现实。——再见，年轻的我。' },
+        fxMode: 'memory-heal',
+        audioScene: 'piano-emotional-swell',
+        kenBurns: { sx: -1.0, sy: 0.4, ss: 1.14, ex: 0, ey: -0.6, es: 1.05, shake: 0 },
+        cues: [
+          { at: 0.0, html: '“烤冷面、三花猫、浅蓝裙子……那些回忆没被删掉，我都替你拆下来填进了世界线的窟窿。”' },
+          { at: 0.50, html: '“小家伙，那是你用最舍不得的东西，<span class="hl-gold">一块砖一块砖，替她把天补上了</span>。”' }
+        ]
+      },
+      {
+        id: 13,
+        sceneIdx: 6,
+        duration: 7.8,
+        actLabel: '第四幕 · 时间重涌',
+        title: '0.30 秒走完',
+        clock: '20:18',
+        clockStyle: 'gold',
+        hudState: '',
+        banner: null,
+        fxMode: 'rain-resume',
+        audioScene: 'time-resume-relief',
+        kenBurns: { sx: 0, sy: -0.5, ss: 1.14, ex: 0, ey: 0.3, es: 1.06, shake: 0.25 },
+        cues: [
+          { at: 0.0, html: '<span class="hl-cyan">0.30 秒</span>走完，时间轰然奔涌！旧电线把铁扇扯偏半尺砸碎空椅，没擦到两人分毫。' },
+          { at: 0.50, html: '十七年的高频杂音消失了。她哭得声音发劈，颤抖着抱紧他：“这次……是真的没事了。”' }
+        ]
+      },
+      {
+        id: 14,
+        sceneIdx: 6,
+        duration: 8.2,
+        actLabel: '第四幕 · 新的记忆',
+        title: '每天讲一件给我听',
+        clock: '20:22',
+        clockStyle: 'gold',
+        hudState: '',
+        banner: null,
+        fxMode: 'after-glow',
+        audioScene: 'healing-piano-clock',
+        kenBurns: { sx: -0.8, sy: 0.3, ss: 1.06, ex: 0.9, ey: -0.4, es: 1.13, shake: 0 },
+        cues: [
+          { at: 0.0, html: '“嗯，忘了一些，以后不会再忘了——<span class="hl-gold">以后你每天讲一件给我听，我重记一遍。</span>”' },
+          { at: 0.52, html: '她破涕为笑，把绿格本子塞回他贴身胸袋：“以后不准再一个人扛，睡前不准一声不吭消失！”' }
+        ]
+      },
+      {
+        id: 15,
+        sceneIdx: 6,
+        duration: 9.2,
+        actLabel: '尾声 · 雨停转暖',
+        title: '晚安与挂钟滴答',
+        clock: '∞ · NOW',
+        clockStyle: 'gold',
+        hudState: '',
+        banner: { tone: 'warm', text: '从今往后，每一秒都是属于他们的。' },
+        fxMode: 'finale',
+        audioScene: 'healing-piano-clock-outro',
+        kenBurns: { sx: 0.8, sy: -0.3, ss: 1.12, ex: 0, ey: 0, es: 1.02, shake: 0 },
+        cues: [
+          { at: 0.0, html: '“<span class="hl-gold">晚安</span>提前说。” “哪有八点多就说<span class="hl-gold">晚安</span>的，笨死了。” 她紧紧攥着他的手，半寸也没松开。' },
+          { at: 0.50, html: '暴雨化作细雨，墙上旧挂钟咔哒跳了一格。<span class="hl-gold">从今往后，每一秒都是属于他们的。</span>' }
+        ]
+      }
+    ];
+
+    // 预计算每个镜头的起止时间
+    let TOTAL_DURATION = 0;
+    SHOTS.forEach((shot) => {
+      shot.startTime = TOTAL_DURATION;
+      TOTAL_DURATION += shot.duration;
+      shot.endTime = TOTAL_DURATION;
+    });
+
+    /* ============================================================
+       2. Canvas 实时物理氛围特效与 0.30s 子弹时间冻结引擎
+    ============================================================ */
+    class CinemaFXEngine {
+      constructor(canvas) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.w = 1280;
+        this.h = 720;
+        this.dpr = 1;
+        this.mode = 'heavy-rain';
+        this.manualFreeze = false;
+        this.timeScale = 1.0;
+        this.targetTimeScale = 1.0;
+        this.freezeFactor = 0.0; // 0 = 正常, 1 = 完全冻结水晶珠
+        this.shockwave = 0;      // 冻结瞬间中心时空波纹 (0..1)
+        this.elapsed = 0;
+        this.flashAlpha = 0;
+
+        this.raindrops = [];
+        this.bokehs = [];
+        this.steams = [];
+        this.goldDust = [];
+        this.debris = [];
+
+        this._initParticles();
+        this.resize();
+      }
+
+      _initParticles() {
+        // 190 根景深斜雨（冻结时瞬变水晶雨珠）
+        this.raindrops = Array.from({ length: 190 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          z: 0.35 + Math.random() * 0.95, // 景深层次
+          len: 14 + Math.random() * 26,
+          vx: -0.055 - Math.random() * 0.035,
+          vy: 0.55 + Math.random() * 0.55,
+          twinkle: Math.random() * Math.PI * 2,
+          radius: 1.5 + Math.random() * 2.6
+        }));
+
+        // 26 颗城市雨夜霓虹散景 Bokeh
+        const bokehColors = [
+          [232, 184, 109], [255, 212, 140], [120, 186, 255], [235, 118, 128], [164, 214, 255]
+        ];
+        this.bokehs = Array.from({ length: 26 }, () => ({
+          x: Math.random(),
+          y: 0.1 + Math.random() * 0.78,
+          r: 16 + Math.random() * 52,
+          vx: (Math.random() - 0.5) * 0.006,
+          vy: (Math.random() - 0.5) * 0.004,
+          phase: Math.random() * Math.PI * 2,
+          color: bokehColors[Math.floor(Math.random() * bokehColors.length)]
+        }));
+
+        // 18 团老面馆热气蒸汽
+        this.steams = Array.from({ length: 18 }, () => ({
+          x: 0.15 + Math.random() * 0.7,
+          y: 0.55 + Math.random() * 0.5,
+          r: 36 + Math.random() * 68,
+          vy: -0.028 - Math.random() * 0.025,
+          drift: Math.random() * Math.PI * 2,
+          alpha: 0.04 + Math.random() * 0.06
+        }));
+
+        // 105 枚 0.30s 金色记忆光尘与回忆光砖
+        this.goldDust = Array.from({ length: 105 }, (_, i) => ({
+          x: Math.random(),
+          y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.014,
+          vy: -0.012 - Math.random() * 0.022,
+          size: i % 5 === 0 ? (4 + Math.random() * 6) : (1.2 + Math.random() * 2.8),
+          isBrick: i % 5 === 0,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.5,
+          phase: Math.random() * Math.PI * 2
+        }));
+
+        // 48 枚危机瞬间灰尘木屑与火花
+        this.debris = Array.from({ length: 48 }, () => ({
+          x: Math.random(),
+          y: Math.random(),
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: 0.12 + Math.random() * 0.35,
+          size: 1.5 + Math.random() * 3.5,
+          rot: Math.random() * Math.PI * 2,
+          hot: Math.random() > 0.55
+        }));
+      }
+
+      resize() {
+        const rect = this.canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.w = rect.width;
+        this.h = rect.height;
+        this.canvas.width = Math.round(this.w * this.dpr);
+        this.canvas.height = Math.round(this.h * this.dpr);
+        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      }
+
+      setMode(mode, triggerShockwave = false) {
+        const wasFrozen = this.isFrozenMode();
+        this.mode = mode;
+        const nowFrozen = this.isFrozenMode();
+        if (triggerShockwave || (!wasFrozen && nowFrozen)) {
+          this.shockwave = 0.001;
+        }
+        if (mode === 'steam-flash') {
+          this.flashAlpha = 0.45;
+        }
+      }
+
+      setManualFreeze(flag) {
+        if (flag && !this.isFrozenMode()) {
+          this.shockwave = 0.001;
+        }
+        this.manualFreeze = flag;
+      }
+
+      isFrozenMode() {
+        return this.manualFreeze ||
+          this.mode === 'bullet-freeze' ||
+          this.mode === 'bullet-gold' ||
+          this.mode === 'memory-heal';
+      }
+
+      updateAndRender(dt) {
+        const safeDt = Math.min(dt, 0.05);
+        this.elapsed += safeDt;
+
+        const frozen = this.isFrozenMode();
+        this.targetTimeScale = frozen ? 0.006 : 1.0;
+        this.timeScale += (this.targetTimeScale - this.timeScale) * Math.min(1, safeDt * 7.5);
+        const targetFreezeFactor = frozen ? 1.0 : 0.0;
+        this.freezeFactor += (targetFreezeFactor - this.freezeFactor) * Math.min(1, safeDt * 4.5);
+
+        if (this.shockwave > 0) {
+          this.shockwave += safeDt * 1.15;
+          if (this.shockwave >= 1.15) this.shockwave = 0;
+        }
+
+        if (this.flashAlpha > 0) {
+          this.flashAlpha = Math.max(0, this.flashAlpha - safeDt * 1.3);
+        }
+
+        const ctx = this.ctx;
+        const W = this.w;
+        const H = this.h;
+        ctx.clearRect(0, 0, W, H);
+
+        // 1. 霓虹散景光斑（雨夜 & 雨后）
+        const bokehIntensity =
+          this.mode === 'heavy-rain' || this.mode === 'rain-glitch' ? 0.22 :
+          this.mode === 'warm-rain' ? 0.36 :
+          this.mode === 'after-glow' || this.mode === 'finale' ? 0.32 :
+          this.mode === 'rain-resume' ? 0.18 : 0.0;
+
+        if (bokehIntensity > 0) {
+          this._drawBokeh(ctx, W, H, safeDt, bokehIntensity);
+        }
+
+        // 2. 老面馆暖气雾缕
+        if (this.mode === 'steam-flash' || this.mode === 'steam-tense' || this.mode === 'steam-alert') {
+          this._drawSteam(ctx, W, H, safeDt);
+        }
+
+        // 3. 动态斜雨 / 0.30s 全屏悬浮水晶雨珠！
+        const rainDensity =
+          this.mode === 'heavy-rain' || this.mode === 'rain-glitch' ? 1.0 :
+          this.mode === 'warm-rain' ? 0.72 :
+          this.mode === 'bullet-freeze' || this.mode === 'bullet-gold' || this.mode === 'memory-heal' || this.manualFreeze ? 0.88 :
+          this.mode === 'rain-resume' ? 0.48 :
+          this.mode === 'after-glow' ? 0.22 :
+          this.mode === 'finale' ? 0.08 :
+          this.mode === 'steam-flash' ? 0.16 : 0;
+
+        if (rainDensity > 0) {
+          this._drawRainOrCrystals(ctx, W, H, safeDt, rainDensity);
+        }
+
+        // 4. 0.30s 金色记忆光尘与回忆光砖（冻结态 & 尾声微光）
+        const goldLevel =
+          this.mode === 'memory-heal' ? 1.0 :
+          this.mode === 'bullet-gold' ? 0.88 :
+          this.mode === 'bullet-freeze' || this.manualFreeze ? 0.68 :
+          this.mode === 'after-glow' || this.mode === 'finale' ? 0.42 : 0;
+
+        if (goldLevel > 0) {
+          this._drawGoldMemories(ctx, W, H, safeDt, goldLevel, frozen);
+        }
+
+        // 5. 高潮警报扫描线与飞溅碎片
+        if (this.mode === 'crisis-chaos' || this.mode === 'crisis-peak' || this.mode === 'steam-alert') {
+          this._drawCrisisFX(ctx, W, H, safeDt, this.mode === 'crisis-peak' ? 1.0 : this.mode === 'crisis-chaos' ? 0.75 : 0.3);
+        }
+
+        // 6. Astra 视网膜冷白微扫描线（Shot 02）
+        if (this.mode === 'rain-glitch') {
+          this._drawRetinaScan(ctx, W, H);
+        }
+
+        // 7. 车灯双闪与冻结冲击波纹
+        if (this.flashAlpha > 0.01) {
+          ctx.fillStyle = `rgba(255, 224, 180, ${this.flashAlpha * 0.42})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        if (this.shockwave > 0) {
+          const r = this.shockwave * Math.max(W, H) * 0.72;
+          const alpha = Math.max(0, 1 - this.shockwave / 1.15);
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(W * 0.5, H * 0.5, r, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(176, 226, 255, ${alpha * 0.55})`;
+          ctx.lineWidth = 2 + alpha * 5;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(W * 0.5, H * 0.5, r * 0.92, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(255, 214, 134, ${alpha * 0.35})`;
+          ctx.lineWidth = 1.5;
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      _drawBokeh(ctx, W, H, dt, intensity) {
+        const effDt = dt * Math.max(0.08, this.timeScale);
+        for (let i = 0; i < this.bokehs.length; i++) {
+          const b = this.bokehs[i];
+          b.x = (b.x + b.vx * effDt + 1) % 1;
+          b.y = (b.y + b.vy * effDt + 1) % 1;
+          const pulse = 0.65 + 0.35 * Math.sin(this.elapsed * 1.1 + b.phase);
+          const x = b.x * W;
+          const y = b.y * H;
+          const grad = ctx.createRadialGradient(x, y, 0, x, y, b.r);
+          const [r, g, bl] = b.color;
+          grad.addColorStop(0, `rgba(${r},${g},${bl},${intensity * pulse * 0.55})`);
+          grad.addColorStop(0.55, `rgba(${r},${g},${bl},${intensity * pulse * 0.16})`);
+          grad.addColorStop(1, `rgba(${r},${g},${bl},0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(x, y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      _drawSteam(ctx, W, H, dt) {
+        const effDt = dt * Math.max(0.05, this.timeScale);
+        for (let i = 0; i < this.steams.length; i++) {
+          const s = this.steams[i];
+          s.y += s.vy * effDt;
+          s.x += Math.sin(this.elapsed * 0.8 + s.drift) * 0.008 * effDt;
+          if (s.y < 0.12) {
+            s.y = 0.98;
+            s.x = 0.18 + Math.random() * 0.64;
+          }
+          const fade = Math.sin(Math.min(1, Math.max(0, (s.y - 0.12) / 0.86)) * Math.PI);
+          const x = s.x * W;
+          const y = s.y * H;
+          const grad = ctx.createRadialGradient(x, y, 0, x, y, s.r);
+          grad.addColorStop(0, `rgba(255, 240, 215, ${s.alpha * fade})`);
+          grad.addColorStop(1, 'rgba(255, 240, 215, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(x, y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      _drawRainOrCrystals(ctx, W, H, dt, density) {
+        const count = Math.floor(this.raindrops.length * density);
+        const f = this.freezeFactor;
+        const motionDt = dt * this.timeScale;
+
+        for (let i = 0; i < count; i++) {
+          const p = this.raindrops[i];
+          p.x += p.vx * p.z * motionDt;
+          p.y += p.vy * p.z * motionDt;
+          if (p.y > 1.05) { p.y = -0.05; p.x = Math.random() * 1.15; }
+          if (p.x < -0.08) { p.x = 1.08; }
+
+          const x = p.x * W;
+          const y = p.y * H;
+
+          // 常规斜雨丝（随 freezeFactor 平滑收短变淡）
+          if (f < 0.95) {
+            const stretch = (1 - f * 0.88) * p.len * p.z;
+            const dx = p.vx * 35 * (1 - f * 0.85);
+            const alpha = (0.14 + p.z * 0.26) * (1 - f * 0.85);
+            ctx.strokeStyle = `rgba(196, 224, 252, ${alpha})`;
+            ctx.lineWidth = 0.6 + p.z * 0.8;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + dx, y + stretch);
+            ctx.stroke();
+          }
+
+          // 0.30s 子弹时间冻结：雨滴凝结为晶莹悬浮水晶珠 + 闪烁星芒！
+          if (f > 0.08) {
+            const sparkle = 0.55 + 0.45 * Math.sin(this.elapsed * 3.2 + p.twinkle);
+            const r = p.radius * p.z * (0.7 + 0.5 * f);
+            const alpha = f * (0.45 + 0.48 * sparkle);
+
+            // 外层晶莹折射光晕
+            const glow = ctx.createRadialGradient(x, y, 0, x, y, r * 3.4);
+            glow.addColorStop(0, `rgba(240, 250, 255, ${alpha * 0.92})`);
+            glow.addColorStop(0.32, `rgba(154, 218, 255, ${alpha * 0.55})`);
+            glow.addColorStop(0.68, `rgba(255, 216, 146, ${alpha * 0.22})`);
+            glow.addColorStop(1, 'rgba(154, 218, 255, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(x, y, r * 3.4, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 水晶珠核与亮白高光点
+            ctx.fillStyle = `rgba(248, 252, 255, ${alpha})`;
+            ctx.beginPath();
+            ctx.arc(x, y, r * 0.72, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 大颗前景水晶珠带微弱十字星芒
+            if (p.z > 0.95 && sparkle > 0.78) {
+              const ray = r * 4.2 * sparkle;
+              ctx.strokeStyle = `rgba(255, 248, 232, ${alpha * 0.62})`;
+              ctx.lineWidth = 0.8;
+              ctx.beginPath();
+              ctx.moveTo(x - ray, y);
+              ctx.lineTo(x + ray, y);
+              ctx.moveTo(x, y - ray);
+              ctx.lineTo(x, y + ray);
+              ctx.stroke();
+            }
+          }
+        }
+      }
+
+      _drawGoldMemories(ctx, W, H, dt, level, isFrozen) {
+        // 冻结模式下微弱深蓝星尘裂隙光幕
+        if (isFrozen) {
+          const riftGrad = ctx.createRadialGradient(W * 0.5, H * 0.45, 20, W * 0.5, H * 0.45, W * 0.48);
+          riftGrad.addColorStop(0, `rgba(255, 214, 134, ${0.12 * level})`);
+          riftGrad.addColorStop(0.45, `rgba(116, 184, 255, ${0.08 * level})`);
+          riftGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+          ctx.fillStyle = riftGrad;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        const count = Math.floor(this.goldDust.length * level);
+        for (let i = 0; i < count; i++) {
+          const g = this.goldDust[i];
+          g.x = (g.x + g.vx * dt + 1) % 1;
+          g.y = (g.y + g.vy * dt + 1) % 1;
+          g.rot += g.vrot * dt;
+          const x = g.x * W;
+          const y = g.y * H;
+          const pulse = 0.45 + 0.55 * Math.sin(this.elapsed * 2.1 + g.phase);
+          const alpha = level * (0.35 + 0.55 * pulse);
+
+          if (g.isBrick && isFrozen) {
+            // 发光记忆小光砖（“一块砖一块砖，替她把天补上”）
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(g.rot);
+            ctx.shadowColor = 'rgba(255, 208, 120, 0.8)';
+            ctx.shadowBlur = 12;
+            ctx.fillStyle = `rgba(255, 224, 154, ${alpha * 0.78})`;
+            ctx.strokeStyle = `rgba(255, 248, 224, ${alpha * 0.9})`;
+            ctx.lineWidth = 0.8;
+            ctx.fillRect(-g.size, -g.size * 0.58, g.size * 2, g.size * 1.16);
+            ctx.strokeRect(-g.size, -g.size * 0.58, g.size * 2, g.size * 1.16);
+            ctx.restore();
+          } else {
+            const rad = g.size * 2.4;
+            const grd = ctx.createRadialGradient(x, y, 0, x, y, rad);
+            grd.addColorStop(0, `rgba(255, 236, 184, ${alpha})`);
+            grd.addColorStop(0.5, `rgba(232, 184, 109, ${alpha * 0.45})`);
+            grd.addColorStop(1, 'rgba(232, 184, 109, 0)');
+            ctx.fillStyle = grd;
+            ctx.beginPath();
+            ctx.arc(x, y, rad, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      _drawCrisisFX(ctx, W, H, dt, power) {
+        const effDt = dt * Math.max(0.06, this.timeScale);
+        // 偶发老式日光灯滋啦闪烁
+        if (power > 0.6 && Math.random() < 0.06 * power) {
+          ctx.fillStyle = `rgba(220, 238, 255, ${0.07 * power})`;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // 暗红警报扫描细纹
+        ctx.fillStyle = `rgba(255, 58, 78, ${0.045 * power})`;
+        const scanY = ((this.elapsed * 210) % H);
+        ctx.fillRect(0, scanY, W, 3);
+
+        // 飞舞木屑与火星碎片
+        const count = Math.floor(this.debris.length * power);
+        for (let i = 0; i < count; i++) {
+          const d = this.debris[i];
+          d.x = (d.x + d.vx * effDt + 1) % 1;
+          d.y = (d.y + d.vy * effDt + 1) % 1;
+          d.rot += 3.5 * effDt;
+          ctx.save();
+          ctx.translate(d.x * W, d.y * H);
+          ctx.rotate(d.rot);
+          ctx.fillStyle = d.hot
+            ? `rgba(255, 118, 96, ${0.65 * power})`
+            : `rgba(238, 212, 178, ${0.42 * power})`;
+          ctx.fillRect(-d.size, -d.size * 0.4, d.size * 2, d.size * 0.8);
+          ctx.restore();
+        }
+      }
+
+      _drawRetinaScan(ctx, W, H) {
+        const y = (this.elapsed * 85) % H;
+        const grad = ctx.createLinearGradient(0, y - 24, 0, y + 24);
+        grad.addColorStop(0, 'rgba(168, 220, 255, 0)');
+        grad.addColorStop(0.5, 'rgba(168, 220, 255, 0.08)');
+        grad.addColorStop(1, 'rgba(168, 220, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, y - 24, W, 48);
+      }
+    }
+
+    /* ============================================================
+       3. Web Audio API 纯代码电影原声合成引擎（零外链，点击解锁）
+    ============================================================ */
+    class CinemaSoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.rainGain = null;
+        this.rainFilter = null;
+        this.droneGain = null;
+        this.pianoBus = null;
+        this.unlocked = false;
+        this.muted = false;
+        this.volume = 0.72;
+        this.currentScene = 'idle';
+        this.playing = false;
+
+        this._heartbeatTimer = null;
+        this._pianoTimer = null;
+        this._clockTimer = null;
+        this._pianoStep = 0;
+        this._clockTickState = false;
+      }
+
+      unlock() {
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          if (!this.ctx) {
+            this.ctx = new AudioCtx();
+            this._buildGraph();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          this.unlocked = true;
+          this._applyMasterVolume();
+          return true;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      _buildGraph() {
+        const ctx = this.ctx;
+        this.masterGain = ctx.createGain();
+        this.masterGain.gain.value = this.muted ? 0 : this.volume;
+        this.masterGain.connect(ctx.destination);
+
+        // --- 1. 柔和雨声粉红噪循环源 ---
+        const sampleRate = ctx.sampleRate;
+        const bufferLen = sampleRate * 4;
+        const noiseBuffer = ctx.createBuffer(1, bufferLen, sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferLen; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.045;
+          b6 = white * 0.115926;
+        }
+
+        const rainSrc = ctx.createBufferSource();
+        rainSrc.buffer = noiseBuffer;
+        rainSrc.loop = true;
+
+        this.rainFilter = ctx.createBiquadFilter();
+        this.rainFilter.type = 'lowpass';
+        this.rainFilter.frequency.value = 1800;
+        this.rainFilter.Q.value = 0.7;
+
+        const rainHp = ctx.createBiquadFilter();
+        rainHp.type = 'highpass';
+        rainHp.frequency.value = 260;
+
+        this.rainGain = ctx.createGain();
+        this.rainGain.gain.value = 0;
+
+        rainSrc.connect(rainHp);
+        rainHp.connect(this.rainFilter);
+        this.rainFilter.connect(this.rainGain);
+        this.rainGain.connect(this.masterGain);
+        rainSrc.start();
+
+        // --- 2. 深沉电影氛围垫音（Sub Drone） ---
+        const droneOsc1 = ctx.createOscillator();
+        const droneOsc2 = ctx.createOscillator();
+        droneOsc1.type = 'sine';
+        droneOsc2.type = 'triangle';
+        droneOsc1.frequency.value = 65.41; // C2
+        droneOsc2.frequency.value = 98.18; // G2 微失谐
+
+        const droneFilter = ctx.createBiquadFilter();
+        droneFilter.type = 'lowpass';
+        droneFilter.frequency.value = 210;
+
+        this.droneGain = ctx.createGain();
+        this.droneGain.gain.value = 0;
+
+        droneOsc1.connect(droneFilter);
+        droneOsc2.connect(droneFilter);
+        droneFilter.connect(this.droneGain);
+        this.droneGain.connect(this.masterGain);
+        droneOsc1.start();
+        droneOsc2.start();
+
+        // --- 3. 温暖钢琴厅堂回声总线 ---
+        this.pianoBus = ctx.createGain();
+        this.pianoBus.gain.value = 0.85;
+        this.pianoBus.connect(this.masterGain);
+
+        const delay = ctx.createDelay(1.0);
+        delay.delayTime.value = 0.34;
+        const delayFb = ctx.createGain();
+        delayFb.gain.value = 0.32;
+        const delayFilter = ctx.createBiquadFilter();
+        delayFilter.type = 'lowpass';
+        delayFilter.frequency.value = 1600;
+        const wetGain = ctx.createGain();
+        wetGain.gain.value = 0.34;
+
+        this.pianoBus.connect(delay);
+        delay.connect(delayFilter);
+        delayFilter.connect(delayFb);
+        delayFb.connect(delay);
+        delayFilter.connect(wetGain);
+        wetGain.connect(this.masterGain);
+      }
+
+      _applyMasterVolume() {
+        if (!this.ctx || !this.masterGain) return;
+        const now = this.ctx.currentTime;
+        const target = this.muted ? 0 : this.volume;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setTargetAtTime(target, now, 0.06);
+      }
+
+      setVolume(val) {
+        this.volume = Math.max(0, Math.min(1, Number(val) || 0));
+        if (this.volume > 0 && this.muted) this.muted = false;
+        this._applyMasterVolume();
+      }
+
+      toggleMute() {
+        if (!this.unlocked) this.unlock();
+        this.muted = !this.muted;
+        this._applyMasterVolume();
+        return this.muted;
+      }
+
+      setPlaying(isPlaying) {
+        this.playing = isPlaying;
+        if (!isPlaying) {
+          this._clearLoops();
+          if (this.ctx && this.rainGain && this.droneGain) {
+            const now = this.ctx.currentTime;
+            this.rainGain.gain.setTargetAtTime(0, now, 0.2);
+            this.droneGain.gain.setTargetAtTime(0, now, 0.2);
+          }
+        } else if (this.unlocked) {
+          this.enterScene(this.currentScene, false);
+        }
+      }
+
+      _clearLoops() {
+        if (this._heartbeatTimer) { clearInterval(this._heartbeatTimer); this._heartbeatTimer = null; }
+        if (this._pianoTimer) { clearInterval(this._pianoTimer); this._pianoTimer = null; }
+        if (this._clockTimer) { clearInterval(this._clockTimer); this._clockTimer = null; }
+      }
+
+      enterScene(scene, triggerTransient = true) {
+        this.currentScene = scene;
+        if (!this.unlocked || !this.playing || !this.ctx) return;
+
+        this._clearLoops();
+        const now = this.ctx.currentTime;
+
+        let rainLvl = 0.26;
+        let rainFreq = 1800;
+        let droneLvl = 0.06;
+        let heartbeatMs = 0;
+        let heartbeatPower = 0;
+        let pianoMode = null;
+        let clockOn = false;
+
+        switch (scene) {
+          case 'rain-night':
+            rainLvl = 0.34; rainFreq = 2100; droneLvl = 0.065;
+            break;
+          case 'rain-tension':
+            rainLvl = 0.32; rainFreq = 1750; droneLvl = 0.08;
+            heartbeatMs = 1150; heartbeatPower = 0.42;
+            break;
+          case 'warm-rain':
+            rainLvl = 0.20; rainFreq = 1400; droneLvl = 0.04;
+            pianoMode = 'warm';
+            break;
+          case 'crash-and-steam':
+            rainLvl = 0.11; rainFreq = 820; droneLvl = 0.045;
+            if (triggerTransient) this.playCrashSFX();
+            break;
+          case 'tension-heartbeat':
+            rainLvl = 0.09; rainFreq = 720; droneLvl = 0.085;
+            heartbeatMs = 880; heartbeatPower = 0.62;
+            break;
+          case 'tension-heartbeat-fast':
+            rainLvl = 0.08; rainFreq = 680; droneLvl = 0.11;
+            heartbeatMs = 660; heartbeatPower = 0.82;
+            break;
+          case 'fan-fall-crisis':
+            rainLvl = 0.06; rainFreq = 600; droneLvl = 0.13;
+            heartbeatMs = 520; heartbeatPower = 0.95;
+            if (triggerTransient) this.playFanSnapSFX();
+            break;
+          case 'climax-drop-tinnitus':
+            rainLvl = 0.04; rainFreq = 500; droneLvl = 0.14;
+            heartbeatMs = 440; heartbeatPower = 1.0;
+            break;
+          case 'frozen-ethereal':
+            // 0.30s 全屏骤静 + 电影感细腻耳鸣余韵与水晶空灵泛音
+            rainLvl = 0.0; rainFreq = 400; droneLvl = 0.055;
+            if (triggerTransient) this.playFreezeDropSFX();
+            pianoMode = 'ethereal';
+            break;
+          case 'piano-nostalgia':
+            rainLvl = 0.0; rainFreq = 400; droneLvl = 0.05;
+            pianoMode = 'nostalgia';
+            break;
+          case 'piano-emotional-swell':
+            rainLvl = 0.0; rainFreq = 500; droneLvl = 0.065;
+            pianoMode = 'swell';
+            break;
+          case 'time-resume-relief':
+            rainLvl = 0.18; rainFreq = 1250; droneLvl = 0.035;
+            if (triggerTransient) this.playTimeResumeSFX();
+            pianoMode = 'healing';
+            break;
+          case 'healing-piano-clock':
+            rainLvl = 0.12; rainFreq = 1100; droneLvl = 0.025;
+            pianoMode = 'healing';
+            clockOn = true;
+            break;
+          case 'healing-piano-clock-outro':
+            rainLvl = 0.06; rainFreq = 950; droneLvl = 0.02;
+            pianoMode = 'outro';
+            clockOn = true;
+            break;
+        }
+
+        this.rainGain.gain.setTargetAtTime(rainLvl, now, 0.35);
+        this.rainFilter.frequency.setTargetAtTime(rainFreq, now, 0.35);
+        this.droneGain.gain.setTargetAtTime(droneLvl, now, 0.45);
+
+        if (heartbeatMs > 0) {
+          this._playHeartbeat(heartbeatPower);
+          this._heartbeatTimer = setInterval(() => this._playHeartbeat(heartbeatPower), heartbeatMs);
+        }
+
+        if (pianoMode) {
+          this._startPianoPattern(pianoMode);
+        }
+
+        if (clockOn) {
+          this._playClockTick();
+          this._clockTimer = setInterval(() => this._playClockTick(), 1000);
+        }
+      }
+
+      _playHeartbeat(power) {
+        if (!this.ctx || !this.playing) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+
+        const beat = (offset, peakFreq, gainPeak) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(peakFreq, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(34, now + offset + 0.16);
+          gain.gain.setValueAtTime(0.0001, now + offset);
+          gain.gain.linearRampToValueAtTime(gainPeak * power, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + 0.24);
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.26);
+        };
+        beat(0, 78, 0.26);
+        beat(0.22, 64, 0.18);
+      }
+
+      playCrashSFX() {
+        if (!this.ctx) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+        // 远处长笛滑音
+        const horn = ctx.createOscillator();
+        const hornGain = ctx.createGain();
+        horn.type = 'sawtooth';
+        horn.frequency.setValueAtTime(415, now);
+        horn.frequency.linearRampToValueAtTime(372, now + 0.65);
+        const hFilter = ctx.createBiquadFilter();
+        hFilter.type = 'bandpass';
+        hFilter.frequency.value = 720;
+        hornGain.gain.setValueAtTime(0.001, now);
+        hornGain.gain.linearRampToValueAtTime(0.08, now + 0.06);
+        hornGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+        horn.connect(hFilter);
+        hFilter.connect(hornGain);
+        hornGain.connect(this.masterGain);
+        horn.start(now);
+        horn.stop(now + 0.75);
+
+        // 低沉撞击闷响
+        const boom = ctx.createOscillator();
+        const bGain = ctx.createGain();
+        boom.type = 'triangle';
+        boom.frequency.setValueAtTime(115, now + 0.35);
+        boom.frequency.exponentialRampToValueAtTime(28, now + 0.95);
+        bGain.gain.setValueAtTime(0.001, now + 0.35);
+        bGain.gain.linearRampToValueAtTime(0.26, now + 0.39);
+        bGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+        boom.connect(bGain);
+        bGain.connect(this.masterGain);
+        boom.start(now + 0.35);
+        boom.stop(now + 1.08);
+      }
+
+      playFanSnapSFX() {
+        if (!this.ctx) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+        // 金属螺栓崩断吱响
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(180, now + 0.42);
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1100;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      }
+
+      playFreezeDropSFX() {
+        if (!this.ctx) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+
+        // 1. 电影级低频骤降 Sub-Drop（时间瞬间刹停）
+        const sub = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(135, now);
+        sub.frequency.exponentialRampToValueAtTime(26, now + 0.72);
+        subGain.gain.setValueAtTime(0.001, now);
+        subGain.gain.linearRampToValueAtTime(0.32, now + 0.04);
+        subGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+        sub.connect(subGain);
+        subGain.connect(this.masterGain);
+        sub.start(now);
+        sub.stop(now + 0.92);
+
+        // 2. 极轻柔克制的 0.30s 骤静高音耳鸣余韵（不刺耳，2.6 秒柔和化散）
+        const ring = ctx.createOscillator();
+        const ringGain = ctx.createGain();
+        ring.type = 'sine';
+        ring.frequency.setValueAtTime(2740, now + 0.06);
+        ringGain.gain.setValueAtTime(0.0001, now + 0.06);
+        ringGain.gain.linearRampToValueAtTime(0.022, now + 0.22);
+        ringGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+        ring.connect(ringGain);
+        ringGain.connect(this.masterGain);
+        ring.start(now + 0.06);
+        ring.stop(now + 2.85);
+
+        // 3. 一声清澈水晶泛音
+        this._playPianoNote(1046.5, 0.08, 2.6, 0.25); // C6
+      }
+
+      playTimeResumeSFX() {
+        if (!this.ctx) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+        // 铁扇被电线扯偏砸碎木椅的闷脆落点
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.35);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.45);
+      }
+
+      _playPianoNote(freq, velocity = 0.12, duration = 2.4, delaySec = 0) {
+        if (!this.ctx || !this.pianoBus) return;
+        const ctx = this.ctx;
+        const start = ctx.currentTime + delaySec;
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, start);
+        osc2.frequency.setValueAtTime(freq * 2, start);
+
+        const g1 = ctx.createGain();
+        const g2 = ctx.createGain();
+        g1.gain.setValueAtTime(0.0001, start);
+        g1.gain.linearRampToValueAtTime(velocity, start + 0.022);
+        g1.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+        g2.gain.setValueAtTime(0.0001, start);
+        g2.gain.linearRampToValueAtTime(velocity * 0.22, start + 0.015);
+        g2.gain.exponentialRampToValueAtTime(0.0001, start + duration * 0.45);
+
+        const toneFilter = ctx.createBiquadFilter();
+        toneFilter.type = 'lowpass';
+        toneFilter.frequency.setValueAtTime(Math.min(3200, freq * 5), start);
+        toneFilter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.4), start + duration * 0.8);
+
+        osc1.connect(g1);
+        osc2.connect(g2);
+        g1.connect(toneFilter);
+        g2.connect(toneFilter);
+        toneFilter.connect(this.pianoBus);
+
+        osc1.start(start);
+        osc2.start(start);
+        osc1.stop(start + duration + 0.05);
+        osc2.stop(start + duration + 0.05);
+      }
+
+      _startPianoPattern(mode) {
+        // 频率表（温柔的大/小九和弦分解进行）
+        const patterns = {
+          warm: {
+            stepMs: 920,
+            notes: [523.25, 659.25, 783.99, 987.77, 880.0, 659.25, 587.33, 783.99],
+            vel: 0.075, dur: 2.3
+          },
+          ethereal: {
+            stepMs: 1350,
+            notes: [440.0, 659.25, 987.77, 880.0, 523.25, 783.99],
+            vel: 0.07, dur: 3.4
+          },
+          nostalgia: {
+            // Am9 -> Fmaj7 -> Cmaj9 -> G6
+            stepMs: 560,
+            notes: [
+              220.0, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63,
+              174.61, 261.63, 329.63, 440.0, 523.25, 440.0, 329.63, 261.63,
+              261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63,
+              196.0, 293.66, 392.0, 440.0, 493.88, 440.0, 392.0, 293.66
+            ],
+            vel: 0.095, dur: 2.5
+          },
+          swell: {
+            stepMs: 490,
+            notes: [
+              261.63, 392.0, 493.88, 587.33, 659.25, 783.99, 659.25, 587.33,
+              220.0, 329.63, 493.88, 523.25, 659.25, 523.25, 493.88, 329.63,
+              174.61, 261.63, 349.23, 440.0, 523.25, 659.25, 523.25, 440.0,
+              196.0, 293.66, 392.0, 493.88, 587.33, 659.25, 783.99, 987.77
+            ],
+            vel: 0.115, dur: 2.8
+          },
+          healing: {
+            // 温暖治愈 Cmaj9 -> Fmaj7 -> G6 -> Cmaj9
+            stepMs: 540,
+            notes: [
+              261.63, 329.63, 392.0, 493.88, 587.33, 659.25, 587.33, 493.88,
+              174.61, 261.63, 329.63, 440.0, 523.25, 440.0, 329.63, 261.63,
+              196.0, 293.66, 392.0, 440.0, 587.33, 493.88, 392.0, 293.66,
+              261.63, 329.63, 392.0, 523.25, 659.25, 783.99, 659.25, 523.25
+            ],
+            vel: 0.105, dur: 2.7
+          },
+          outro: {
+            stepMs: 760,
+            notes: [261.63, 329.63, 392.0, 493.88, 587.33, 659.25, 783.99, 1046.5],
+            vel: 0.095, dur: 3.6
+          }
+        };
+
+        const cfg = patterns[mode] || patterns.healing;
+        this._pianoStep = 0;
+        const playNext = () => {
+          if (!this.playing) return;
+          const note = cfg.notes[this._pianoStep % cfg.notes.length];
+          this._playPianoNote(note, cfg.vel, cfg.dur, 0);
+          // 和弦首拍加温暖低八度共鸣
+          if (this._pianoStep % 8 === 0 && note >= 220) {
+            this._playPianoNote(note * 0.5, cfg.vel * 0.72, cfg.dur * 1.25, 0.02);
+          }
+          this._pianoStep += 1;
+        };
+
+        playNext();
+        this._pianoTimer = setInterval(playNext, cfg.stepMs);
+      }
+
+      _playClockTick() {
+        if (!this.ctx || !this.playing) return;
+        const ctx = this.ctx;
+        const now = ctx.currentTime;
+        this._clockTickState = !this._clockTickState;
+        const freq = this._clockTickState ? 1760 : 1320;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.5, now + 0.03);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.065, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.042);
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      }
+    }
+
+    /* ============================================================
+       4. 影院放映机主控状态机与 DOM 绑定
+    ============================================================ */
+    const dom = {
+      html: document.documentElement,
+      tabCinema: document.getElementById('tabCinema'),
+      tabReader: document.getElementById('tabReader'),
+      navAudioBtn: document.getElementById('navAudioBtn'),
+      navAudioLabel: document.getElementById('navAudioLabel'),
+      navHelpBtn: document.getElementById('navHelpBtn'),
+
+      cinemaWrapper: document.getElementById('cinemaWrapper'),
+      cinemaShell: document.getElementById('cinemaShell'),
+      stageContainer: document.getElementById('stageContainer'),
+      layerA: document.getElementById('sceneLayerA'),
+      layerB: document.getElementById('sceneLayerB'),
+      cameraA: document.getElementById('cameraA'),
+      cameraB: document.getElementById('cameraB'),
+      imgA: document.getElementById('imgA'),
+      imgB: document.getElementById('imgB'),
+      fallbackA: document.getElementById('fallbackA'),
+      fallbackB: document.getElementById('fallbackB'),
+      fallbackCodeA: document.getElementById('fallbackCodeA'),
+      fallbackLabelA: document.getElementById('fallbackLabelA'),
+      fallbackCodeB: document.getElementById('fallbackCodeB'),
+      fallbackLabelB: document.getElementById('fallbackLabelB'),
+
+      fxCanvas: document.getElementById('fxCanvas'),
+      hudTag: document.getElementById('hudTag'),
+      hudTagText: document.getElementById('hudTagText'),
+      hudClock: document.getElementById('hudClock'),
+      astraBanner: document.getElementById('astraBanner'),
+      subtitleBox: document.getElementById('subtitleBox'),
+      subtitleText: document.getElementById('subtitleText'),
+      mobileSubtitleText: document.getElementById('mobileSubtitleText'),
+
+      introOverlay: document.getElementById('introOverlay'),
+      outroOverlay: document.getElementById('outroOverlay'),
+      startScreeningBtn: document.getElementById('startScreeningBtn'),
+      jumpReaderFromIntroBtn: document.getElementById('jumpReaderFromIntroBtn'),
+      replayFilmBtn: document.getElementById('replayFilmBtn'),
+      gotoReaderAfterFilmBtn: document.getElementById('gotoReaderAfterFilmBtn'),
+      backToCinemaBtn: document.getElementById('backToCinemaBtn'),
+
+      currentTimeLabel: document.getElementById('currentTimeLabel'),
+      totalTimeLabel: document.getElementById('totalTimeLabel'),
+      scrubberWrap: document.getElementById('scrubberWrap'),
+      scrubberFill: document.getElementById('scrubberFill'),
+      scrubberThumb: document.getElementById('scrubberThumb'),
+      scrubberMarkers: document.getElementById('scrubberMarkers'),
+      playPauseBtn: document.getElementById('playPauseBtn'),
+      playPauseIcon: document.getElementById('playPauseIcon'),
+      playPauseLabel: document.getElementById('playPauseLabel'),
+      prevShotBtn: document.getElementById('prevShotBtn'),
+      nextShotBtn: document.getElementById('nextShotBtn'),
+      bulletTimeBtn: document.getElementById('bulletTimeBtn'),
+      shotCounter: document.getElementById('shotCounter'),
+      shotTitleText: document.getElementById('shotTitleText'),
+      speedBtn: document.getElementById('speedBtn'),
+      muteBtn: document.getElementById('muteBtn'),
+      muteIcon: document.getElementById('muteIcon'),
+      volumeSlider: document.getElementById('volumeSlider'),
+      fullscreenBtn: document.getElementById('fullscreenBtn'),
+      shotRail: document.getElementById('shotRail'),
+
+      scrollProgress: document.getElementById('scrollProgress'),
+      lightbox: document.getElementById('lightbox'),
+      lightboxClose: document.getElementById('lightboxClose'),
+      lightboxImg: document.getElementById('lightboxImg'),
+      lightboxFallback: document.getElementById('lightboxFallback'),
+      lightboxFallbackCode: document.getElementById('lightboxFallbackCode'),
+      lightboxFallbackLabel: document.getElementById('lightboxFallbackLabel'),
+      lightboxCaption: document.getElementById('lightboxCaption'),
+      lightboxPrev: document.getElementById('lightboxPrev'),
+      lightboxNext: document.getElementById('lightboxNext'),
+
+      shortcutsModal: document.getElementById('shortcutsModal'),
+      closeShortcutsBtn: document.getElementById('closeShortcutsBtn')
+    };
+
+    const fx = new CinemaFXEngine(dom.fxCanvas);
+    const sound = new CinemaSoundEngine();
+
+    const SPEEDS = [0.8, 1.0, 1.3];
+    const state = {
+      mode: 'cinema',
+      started: false,
+      playing: false,
+      finished: false,
+      currentTime: 0,
+      currentShotIdx: 0,
+      currentCueIdx: -1,
+      speedIdx: 1,
+      activeLayer: 'A',
+      loadedSceneIdx: 1,
+      manualFreeze: false,
+      lightboxIdx: 0,
+      draggingScrubber: false
+    };
+
+    // 格式化分:秒
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    // 绑定优雅图片加载与防裂图兜底
+    function bindSafeImage(imgEl, layerEl, src) {
+      if (!imgEl) return;
+      imgEl.classList.remove('loaded');
+      if (layerEl) layerEl.classList.remove('img-ready');
+      imgEl.onload = () => {
+        if (imgEl.naturalWidth > 0) {
+          imgEl.classList.add('loaded');
+          if (layerEl) layerEl.classList.add('img-ready');
+        }
+      };
+      imgEl.onerror = () => {
+        imgEl.classList.remove('loaded');
+        if (layerEl) layerEl.classList.remove('img-ready');
+      };
+      imgEl.src = src;
+      if (imgEl.complete && imgEl.naturalWidth > 0) {
+        imgEl.classList.add('loaded');
+        if (layerEl) layerEl.classList.add('img-ready');
+      }
+    }
+
+    // 初始化所有绘本插图的防裂图监听
+    function initReaderImages() {
+      document.querySelectorAll('.figure-media img').forEach((img) => {
+        const media = img.closest('.figure-media');
+        const markLoaded = () => {
+          if (img.naturalWidth > 0) {
+            img.classList.add('loaded');
+            if (media) media.classList.add('img-ready');
+          }
+        };
+        img.addEventListener('load', markLoaded);
+        img.addEventListener('error', () => {
+          img.classList.remove('loaded');
+          if (media) media.classList.remove('img-ready');
+        });
+        if (img.complete && img.naturalWidth > 0) markLoaded();
+      });
+    }
+
+    // 构建时间轴分镜标记与下方快捷分镜胶囊
+    function buildTimelineAndRail() {
+      dom.totalTimeLabel.textContent = formatTime(TOTAL_DURATION);
+      dom.scrubberMarkers.innerHTML = '';
+      dom.shotRail.innerHTML = '';
+
+      SHOTS.forEach((shot, idx) => {
+        if (idx > 0) {
+          const mk = document.createElement('span');
+          mk.className = 'scrubber-marker' + (shot.id === 10 ? ' special-freeze' : '');
+          mk.style.left = `${(shot.startTime / TOTAL_DURATION) * 100}%`;
+          dom.scrubberMarkers.appendChild(mk);
+        }
+
+        const chip = document.createElement('button');
+        chip.className = 'shot-chip' + (shot.id >= 10 && shot.id <= 12 ? ' freeze-chip' : '');
+        chip.dataset.shotIndex = String(idx);
+        chip.innerHTML = `<span class="chip-num">${String(shot.id).padStart(2, '0')}</span><span>${shot.title}</span>`;
+        chip.addEventListener('click', () => {
+          sound.unlock();
+          if (!state.started) beginScreening(false);
+          seekToShot(idx, true);
+        });
+        dom.shotRail.appendChild(chip);
+      });
+    }
+
+    // 双缓冲场景切换
+    function applySceneVisual(sceneIdx, force = false) {
+      if (!force && state.loadedSceneIdx === sceneIdx) return;
+      state.loadedSceneIdx = sceneIdx;
+      const meta = GALLERY_SCENES[sceneIdx - 1] || GALLERY_SCENES[0];
+
+      const incoming = state.activeLayer === 'A' ? 'B' : 'A';
+      const inLayer = incoming === 'A' ? dom.layerA : dom.layerB;
+      const outLayer = incoming === 'A' ? dom.layerB : dom.layerA;
+      const inImg = incoming === 'A' ? dom.imgA : dom.imgB;
+      const inFallback = incoming === 'A' ? dom.fallbackA : dom.fallbackB;
+      const inCode = incoming === 'A' ? dom.fallbackCodeA : dom.fallbackCodeB;
+      const inLabel = incoming === 'A' ? dom.fallbackLabelA : dom.fallbackLabelB;
+
+      inFallback.setAttribute('data-scene', String(meta.idx));
+      inCode.textContent = meta.code;
+      inLabel.textContent = meta.title;
+      bindSafeImage(inImg, inLayer, meta.src);
+
+      inLayer.classList.add('visible');
+      outLayer.classList.remove('visible');
+      state.activeLayer = incoming;
+    }
+
+    // 进入指定分镜，更新 HUD、氛围特效、配乐和分镜高亮
+    function enterShot(idx, triggerAudioTransient = true) {
+      const clampedIdx = Math.max(0, Math.min(SHOTS.length - 1, idx));
+      state.currentShotIdx = clampedIdx;
+      state.currentCueIdx = -1;
+      const shot = SHOTS[clampedIdx];
+
+      applySceneVisual(shot.sceneIdx);
+
+      // 舞台氛围状态类
+      const isCrisis = shot.fxMode === 'crisis-chaos' || shot.fxMode === 'crisis-peak' || shot.fxMode === 'steam-alert';
+      const isFrozen = state.manualFreeze || shot.fxMode === 'bullet-freeze' || shot.fxMode === 'bullet-gold' || shot.fxMode === 'memory-heal';
+
+      dom.cinemaShell.classList.toggle('crisis-mode', isCrisis && !isFrozen);
+      dom.cinemaShell.classList.toggle('frozen-mode', isFrozen);
+      dom.bulletTimeBtn.classList.toggle('active', isFrozen);
+
+      // HUD 显示
+      dom.hudTagText.textContent = shot.actLabel;
+      dom.hudTag.className = 'hud-tag' + (state.started ? ' show' : '') + (shot.hudState ? ' ' + shot.hudState : '');
+
+      dom.hudClock.textContent = shot.clock;
+      dom.hudClock.className = 'hud-clock' + (state.started ? ' show' : '') + (shot.clockStyle ? ' ' + shot.clockStyle : '');
+
+      if (shot.banner && state.started) {
+        dom.astraBanner.textContent = shot.banner.text;
+        dom.astraBanner.className = `astra-banner show ${shot.banner.tone}`;
+      } else {
+        dom.astraBanner.className = 'astra-banner cold';
+      }
+
+      // 控制台信息
+      dom.shotCounter.textContent = `${String(shot.id).padStart(2, '0')} / ${SHOTS.length}`;
+      dom.shotTitleText.textContent = shot.title;
+
+      // 分镜条高亮并自动平滑滚动到视口中央
+      dom.shotRail.querySelectorAll('.shot-chip').forEach((chip, i) => {
+        const isActive = i === clampedIdx;
+        chip.classList.toggle('active', isActive);
+        if (isActive && typeof chip.scrollIntoView === 'function') {
+          try {
+            chip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          } catch (_) {}
+        }
+      });
+
+      // 通知特效层与音频层
+      fx.setMode(shot.fxMode, shot.id === 10);
+      sound.enterScene(shot.audioScene, triggerAudioTransient);
+    }
+
+    // 实时同步 Ken Burns 运镜与逐句字幕
+    function renderShotFrame(shot, localRatio) {
+      const p = Math.max(0, Math.min(1, localRatio));
+      // 柔和缓入缓出曲线
+      const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      const kb = shot.kenBurns;
+      let tx = kb.sx + (kb.ex - kb.sx) * ease;
+      let ty = kb.sy + (kb.ey - kb.sy) * ease;
+      let sc = kb.ss + (kb.es - kb.ss) * ease;
+
+      // 危机镜头微震颤（子弹时间冻结时立刻静如止水！）
+      if (kb.shake > 0 && state.playing && !fx.isFrozenMode()) {
+        const decay = shot.id === 5 ? Math.max(0, 1 - p * 3.5) : 1;
+        const amp = kb.shake * 0.42 * decay;
+        tx += (Math.sin(performance.now() * 0.055) + Math.cos(performance.now() * 0.083)) * amp;
+        ty += (Math.cos(performance.now() * 0.068)) * amp;
+      }
+
+      const activeCamera = state.activeLayer === 'A' ? dom.cameraA : dom.cameraB;
+      activeCamera.style.transform = `translate3d(${tx.toFixed(3)}%, ${ty.toFixed(3)}%, 0) scale(${sc.toFixed(4)})`;
+
+      // 字幕卡点更新
+      if (!state.started) return;
+      let cueIdx = 0;
+      for (let i = shot.cues.length - 1; i >= 0; i--) {
+        if (p >= shot.cues[i].at) {
+          cueIdx = i;
+          break;
+        }
+      }
+      if (cueIdx !== state.currentCueIdx) {
+        state.currentCueIdx = cueIdx;
+        const html = shot.cues[cueIdx].html;
+        dom.subtitleBox.classList.remove('show');
+        requestAnimationFrame(() => {
+          dom.subtitleText.innerHTML = html;
+          dom.mobileSubtitleText.innerHTML = html;
+          dom.subtitleBox.classList.add('show');
+        });
+      }
+    }
+
+    // 同步时间轴 UI
+    function updateTimelineUI() {
+      const pct = Math.max(0, Math.min(100, (state.currentTime / TOTAL_DURATION) * 100));
+      dom.scrubberFill.style.width = `${pct}%`;
+      dom.scrubberThumb.style.left = `${pct}%`;
+      dom.scrubberWrap.setAttribute('aria-valuenow', String(Math.round(pct)));
+      dom.currentTimeLabel.textContent = formatTime(state.currentTime);
+    }
+
+    function updatePlayUI() {
+      dom.cinemaShell.classList.toggle('playing', state.playing);
+      document.body.classList.toggle('cinema-immersive', state.playing && state.mode === 'cinema');
+      if (state.playing) {
+        dom.playPauseIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+        dom.playPauseLabel.textContent = '暂停';
+      } else {
+        dom.playPauseIcon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"></polygon>';
+        dom.playPauseLabel.textContent = state.started ? '继续' : '放映';
+      }
+    }
+
+    function updateAudioUI() {
+      const muted = sound.muted || sound.volume === 0;
+      const svgMuted = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>';
+      const svgOn = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+      dom.muteIcon.innerHTML = muted ? svgMuted : svgOn;
+      document.getElementById('navAudioIcon').innerHTML = muted ? svgMuted : svgOn;
+      dom.navAudioLabel.textContent = muted ? '静音' : '原声';
+      dom.navAudioBtn.classList.toggle('active-glow', !muted && sound.unlocked);
+    }
+
+    function seekToTime(sec, autoPlay = null) {
+      state.currentTime = Math.max(0, Math.min(TOTAL_DURATION, sec));
+      state.finished = false;
+      dom.outroOverlay.classList.remove('show');
+
+      let targetIdx = SHOTS.length - 1;
+      for (let i = 0; i < SHOTS.length; i++) {
+        if (state.currentTime < SHOTS[i].endTime) {
+          targetIdx = i;
+          break;
+        }
+      }
+
+      if (autoPlay !== null) {
+        state.playing = autoPlay;
+        sound.setPlaying(autoPlay);
+        updatePlayUI();
+      }
+
+      enterShot(targetIdx, false);
+      const shot = SHOTS[targetIdx];
+      renderShotFrame(shot, (state.currentTime - shot.startTime) / shot.duration);
+      updateTimelineUI();
+    }
+
+    function seekToShot(idx, autoPlay = true) {
+      const clamped = Math.max(0, Math.min(SHOTS.length - 1, idx));
+      state.manualFreeze = false;
+      fx.setManualFreeze(false);
+      state.currentTime = SHOTS[clamped].startTime + 0.01;
+      state.finished = false;
+      dom.outroOverlay.classList.remove('show');
+      if (autoPlay) {
+        state.playing = true;
+        sound.setPlaying(true);
+        updatePlayUI();
+      }
+      enterShot(clamped, true);
+      renderShotFrame(SHOTS[clamped], 0);
+      updateTimelineUI();
+    }
+
+    function beginScreening(resetToStart = true) {
+      sound.unlock();
+      state.started = true;
+      state.finished = false;
+      state.playing = true;
+      dom.introOverlay.classList.add('hidden');
+      dom.outroOverlay.classList.remove('show');
+      if (resetToStart) {
+        state.currentTime = 0;
+        state.manualFreeze = false;
+        fx.setManualFreeze(false);
+      }
+      sound.setPlaying(true);
+      updatePlayUI();
+      updateAudioUI();
+      enterShot(resetToStart ? 0 : state.currentShotIdx, true);
+      const shot = SHOTS[state.currentShotIdx];
+      renderShotFrame(shot, (state.currentTime - shot.startTime) / shot.duration);
+      updateTimelineUI();
+    }
+
+    function togglePlayPause() {
+      sound.unlock();
+      if (!state.started || state.finished) {
+        beginScreening(true);
+        return;
+      }
+      state.playing = !state.playing;
+      sound.setPlaying(state.playing);
+      updatePlayUI();
+      updateAudioUI();
+    }
+
+    // 一键体验 / 切换 0.30 秒全屏子弹时间冻结
+    function triggerBulletTimeAction() {
+      sound.unlock();
+      if (!state.started) {
+        beginScreening(false);
+        seekToShot(9, true); // 直达 Shot 10 (0.30 秒凝固世界)
+        return;
+      }
+      const inFrozenShots = state.currentShotIdx >= 9 && state.currentShotIdx <= 11;
+      if (!inFrozenShots && !state.manualFreeze) {
+        // 如果不在 0.30s 高潮镜，一键直达 Shot 10 并引爆全屏子弹时间冻结！
+        seekToShot(9, true);
+      } else {
+        // 切换当前画面手动子弹时间预览开关
+        state.manualFreeze = !state.manualFreeze;
+        fx.setManualFreeze(state.manualFreeze);
+        if (state.manualFreeze) {
+          sound.playFreezeDropSFX();
+          dom.cinemaShell.classList.add('frozen-mode');
+          dom.bulletTimeBtn.classList.add('active');
+        } else if (!inFrozenShots) {
+          dom.cinemaShell.classList.remove('frozen-mode');
+          dom.bulletTimeBtn.classList.remove('active');
+        } else {
+          // 已经在 Shot 10~12 再次点击则重新播一次冻结脉冲体验
+          fx.setMode('bullet-freeze', true);
+          sound.playFreezeDropSFX();
+        }
+      }
+    }
+
+    function toggleFullscreen() {
+      try {
+        const target = dom.cinemaWrapper || dom.cinemaShell;
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          const req = target.requestFullscreen || target.webkitRequestFullscreen;
+          if (req) {
+            const p = req.call(target);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) {
+            const p = exit.call(document);
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          }
+        }
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       5. 模式切换、绘本设置与大图灯箱
+    ============================================================ */
+    function switchMode(mode) {
+      state.mode = mode;
+      dom.html.setAttribute('data-mode', mode);
+      dom.tabCinema.classList.toggle('active', mode === 'cinema');
+      dom.tabCinema.setAttribute('aria-selected', String(mode === 'cinema'));
+      dom.tabReader.classList.toggle('active', mode === 'reader');
+      dom.tabReader.setAttribute('aria-selected', String(mode === 'reader'));
+
+      if (mode === 'reader') {
+        if (state.playing) {
+          state.playing = false;
+          sound.setPlaying(false);
+          updatePlayUI();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        updateScrollProgress();
+      } else {
+        requestAnimationFrame(() => fx.resize());
+      }
+    }
+
+    function openLightbox(idx) {
+      state.lightboxIdx = ((idx % GALLERY_SCENES.length) + GALLERY_SCENES.length) % GALLERY_SCENES.length;
+      const item = GALLERY_SCENES[state.lightboxIdx];
+      dom.lightboxFallback.setAttribute('data-scene', String(item.idx));
+      dom.lightboxFallbackCode.textContent = item.code;
+      dom.lightboxFallbackLabel.textContent = item.title;
+      dom.lightboxCaption.textContent = item.caption;
+      bindSafeImage(dom.lightboxImg, dom.lightboxImg.parentElement, item.src);
+      dom.lightbox.classList.add('open');
+    }
+
+    function closeLightbox() {
+      dom.lightbox.classList.remove('open');
+    }
+
+    function updateScrollProgress() {
+      if (state.mode !== 'reader') return;
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      dom.scrollProgress.style.width = `${pct}%`;
+    }
+
+    /* ============================================================
+       6. 事件监听器绑定
+    ============================================================ */
+    dom.tabCinema.addEventListener('click', () => switchMode('cinema'));
+    dom.tabReader.addEventListener('click', () => switchMode('reader'));
+    dom.jumpReaderFromIntroBtn.addEventListener('click', () => switchMode('reader'));
+    dom.gotoReaderAfterFilmBtn.addEventListener('click', () => switchMode('reader'));
+    dom.backToCinemaBtn.addEventListener('click', () => switchMode('cinema'));
+
+    dom.startScreeningBtn.addEventListener('click', () => beginScreening(true));
+    dom.replayFilmBtn.addEventListener('click', () => beginScreening(true));
+    dom.playPauseBtn.addEventListener('click', togglePlayPause);
+
+    dom.prevShotBtn.addEventListener('click', () => {
+      sound.unlock();
+      if (!state.started) beginScreening(false);
+      seekToShot(state.currentShotIdx - 1, true);
+    });
+    dom.nextShotBtn.addEventListener('click', () => {
+      sound.unlock();
+      if (!state.started) beginScreening(false);
+      seekToShot(state.currentShotIdx + 1, true);
+    });
+
+    dom.bulletTimeBtn.addEventListener('click', triggerBulletTimeAction);
+    dom.fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+    // 点击舞台中央可暂停/继续
+    dom.stageContainer.addEventListener('click', (e) => {
+      if (e.target.closest('button') || !state.started || state.finished) return;
+      togglePlayPause();
+    });
+
+    // 倍速切换 (0.8x / 1.0x / 1.3x)
+    dom.speedBtn.addEventListener('click', () => {
+      state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+      dom.speedBtn.textContent = `${SPEEDS[state.speedIdx].toFixed(1)}x`;
+    });
+
+    // 声音控制
+    const handleMuteToggle = () => {
+      sound.toggleMute();
+      updateAudioUI();
+    };
+    dom.muteBtn.addEventListener('click', handleMuteToggle);
+    dom.navAudioBtn.addEventListener('click', handleMuteToggle);
+    dom.volumeSlider.addEventListener('input', (e) => {
+      sound.unlock();
+      sound.setVolume(e.target.value);
+      updateAudioUI();
+    });
+
+    // 进度条点击与拖拽
+    function scrubFromClientX(clientX) {
+      const rect = dom.scrubberWrap.getBoundingClientRect();
+      if (!rect.width) return;
+      const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      if (!state.started) {
+        sound.unlock();
+        state.started = true;
+        dom.introOverlay.classList.add('hidden');
+      }
+      seekToTime(ratio * TOTAL_DURATION);
+    }
+
+    dom.scrubberWrap.addEventListener('pointerdown', (e) => {
+      state.draggingScrubber = true;
+      if (dom.scrubberWrap.setPointerCapture) {
+        try { dom.scrubberWrap.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      scrubFromClientX(e.clientX);
+    });
+    dom.scrubberWrap.addEventListener('pointermove', (e) => {
+      if (state.draggingScrubber) scrubFromClientX(e.clientX);
+    });
+    dom.scrubberWrap.addEventListener('pointerup', () => {
+      state.draggingScrubber = false;
+    });
+    dom.scrubberWrap.addEventListener('pointercancel', () => {
+      state.draggingScrubber = false;
+    });
+
+    // 绘本精读主题 & 字号切换
+    document.querySelectorAll('[data-theme-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const theme = btn.getAttribute('data-theme-set');
+        dom.html.setAttribute('data-reader-theme', theme);
+        document.querySelectorAll('[data-theme-set]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    document.querySelectorAll('[data-size-set]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sz = btn.getAttribute('data-size-set');
+        dom.html.setAttribute('data-font-size', sz);
+        document.querySelectorAll('[data-size-set]').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    // 绘本插图点击进灯箱
+    document.querySelectorAll('.story-figure').forEach((fig) => {
+      fig.addEventListener('click', () => {
+        const idx = Number(fig.getAttribute('data-lightbox-idx') || 0);
+        openLightbox(idx);
+      });
+    });
+
+    dom.lightboxClose.addEventListener('click', closeLightbox);
+    dom.lightboxPrev.addEventListener('click', () => openLightbox(state.lightboxIdx - 1));
+    dom.lightboxNext.addEventListener('click', () => openLightbox(state.lightboxIdx + 1));
+    dom.lightbox.addEventListener('click', (e) => {
+      if (e.target === dom.lightbox) closeLightbox();
+    });
+
+    // 快捷键弹窗
+    dom.navHelpBtn.addEventListener('click', () => dom.shortcutsModal.classList.add('open'));
+    dom.closeShortcutsBtn.addEventListener('click', () => dom.shortcutsModal.classList.remove('open'));
+    dom.shortcutsModal.addEventListener('click', (e) => {
+      if (e.target === dom.shortcutsModal) dom.shortcutsModal.classList.remove('open');
+    });
+
+    // 键盘快捷键
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+      if (e.key === 'Escape') {
+        closeLightbox();
+        dom.shortcutsModal.classList.remove('open');
+        return;
+      }
+
+      if (dom.lightbox.classList.contains('open')) {
+        if (e.key === 'ArrowLeft') openLightbox(state.lightboxIdx - 1);
+        if (e.key === 'ArrowRight') openLightbox(state.lightboxIdx + 1);
+        return;
+      }
+
+      if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+        dom.shortcutsModal.classList.toggle('open');
+        return;
+      }
+
+      if (e.key === 'r' || e.key === 'R') {
+        switchMode(state.mode === 'cinema' ? 'reader' : 'cinema');
+        return;
+      }
+
+      if (state.mode !== 'cinema') return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        sound.unlock();
+        if (!state.started) beginScreening(false);
+        seekToShot(state.currentShotIdx - 1, true);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        sound.unlock();
+        if (!state.started) beginScreening(false);
+        seekToShot(state.currentShotIdx + 1, true);
+      } else if (e.key === 'b' || e.key === 'B') {
+        triggerBulletTimeAction();
+      } else if (e.key === 'm' || e.key === 'M') {
+        handleMuteToggle();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+    window.addEventListener('resize', () => fx.resize());
+    document.addEventListener('fullscreenchange', () => setTimeout(() => fx.resize(), 80));
+
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(() => fx.resize()).observe(dom.stageContainer);
+    }
+
+    /* ============================================================
+       7. 主动画循环（60fps 时间推进 + Ken Burns + Canvas 渲染）
+    ============================================================ */
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min((now - lastTs) / 1000, 0.08);
+      lastTs = now;
+
+      if (state.mode === 'cinema') {
+        if (state.playing && !state.draggingScrubber) {
+          const speed = SPEEDS[state.speedIdx];
+          state.currentTime += dt * speed;
+
+          if (state.currentTime >= TOTAL_DURATION) {
+            state.currentTime = TOTAL_DURATION;
+            state.playing = false;
+            state.finished = true;
+            updatePlayUI();
+            updateTimelineUI();
+            dom.outroOverlay.classList.add('show');
+            dom.subtitleBox.classList.remove('show');
+            // 保留 3.5 秒尾声挂钟与余音后静默淡出
+            setTimeout(() => {
+              if (state.finished && !state.playing) sound.setPlaying(false);
+            }, 3200);
+          } else {
+            const shot = SHOTS[state.currentShotIdx];
+            if (state.currentTime >= shot.endTime && state.currentShotIdx < SHOTS.length - 1) {
+              enterShot(state.currentShotIdx + 1, true);
+            }
+            const cur = SHOTS[state.currentShotIdx];
+            const ratio = (state.currentTime - cur.startTime) / cur.duration;
+            renderShotFrame(cur, ratio);
+            updateTimelineUI();
+          }
+        } else if (!state.started) {
+          // 开场待机序幕也有极舒缓的呼吸运镜与雨幕氛围
+          const breathe = 1.04 + 0.02 * Math.sin(now * 0.00035);
+          const pan = 0.6 * Math.sin(now * 0.00022);
+          dom.cameraA.style.transform = `translate3d(${pan.toFixed(3)}%, 0, 0) scale(${breathe.toFixed(4)})`;
+        }
+
+        fx.updateAndRender(dt);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    // 预加载 6 张电影关键帧插图以保证切镜零闪烁
+    function preloadSceneImages() {
+      GALLERY_SCENES.forEach((scene) => {
+        const img = new Image();
+        img.src = scene.src;
+      });
+    }
+
+    // 启动初始化
+    buildTimelineAndRail();
+    initReaderImages();
+    preloadSceneImages();
+    bindSafeImage(dom.imgA, dom.layerA, GALLERY_SCENES[0].src);
+    updateAudioUI();
+    updatePlayUI();
+    updateTimelineUI();
+    requestAnimationFrame(tick);
+  })();
+  </script>
+</body>
+</html>
